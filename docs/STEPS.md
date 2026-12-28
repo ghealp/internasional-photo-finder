@@ -48,14 +48,14 @@
 ## FASE 1 — Fondasi aplikasi (Minggu 1)
 
 ### 1.1 Repository dan Composer (±1–2 jam)
-- [ ] Buat repo Git, struktur folder sesuai `PROJECT.md` bagian 6.
-- [ ] `composer init`, tambah: `google/apiclient`, `aws/aws-sdk-php`, `midtrans/midtrans-php`, `phpmailer/phpmailer`, `vlucas/phpdotenv`.
-- [ ] Autoload PSR-4: `"App\\": "app/"`.
-- [ ] Buat `.gitignore`, `.env.example`, `README` singkat.
+- [x] Buat repo Git, struktur folder sesuai `PROJECT.md` bagian 6.
+- [x] `composer init`, tambah: `google/apiclient`, `aws/aws-sdk-php`, `midtrans/midtrans-php`, `phpmailer/phpmailer`, `vlucas/phpdotenv`.
+- [x] Autoload PSR-4: `"App\\": "app/"`.
+- [x] Buat `.gitignore`, `.env.example`, `README` singkat.
 
 ### 1.2 Bootstrap dan konfigurasi (±2 jam)
-- [ ] `app/bootstrap.php`: muat autoload, `.env`, set timezone `Asia/Jakarta`, atur `display_errors` sesuai `APP_DEBUG`, mulai sesi aman, daftarkan error/exception handler yang menulis ke log.
-- [ ] `public_html/index.php`:
+- [x] `app/bootstrap.php`: muat autoload, `.env`, set timezone `Asia/Jakarta`, atur `display_errors` sesuai `APP_DEBUG`, mulai sesi aman, daftarkan error/exception handler yang menulis ke log.
+- [x] `public_html/index.php`:
 
 ```php
 <?php
@@ -63,7 +63,7 @@ declare(strict_types=1);
 require __DIR__ . '/../genco_app/app/bootstrap.php';
 ```
 
-- [ ] `public_html/.htaccess`:
+- [x] `public_html/.htaccess`:
 
 ```apache
 Options -Indexes
@@ -78,7 +78,7 @@ RewriteRule ^ index.php [L]
 </FilesMatch>
 ```
 
-- [ ] `public_html/thumbs/.htaccess` (blokir eksekusi PHP):
+- [x] `public_html/thumbs/.htaccess` (blokir eksekusi PHP):
 
 ```apache
 <FilesMatch "\.php$">
