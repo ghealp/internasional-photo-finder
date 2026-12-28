@@ -1,0 +1,25 @@
+# Rahasia dan kredensial (jangan pernah di-commit)
+.env
+.env.*
+!.env.example
+credentials/
+*.pem
+*.key
+
+# Dependensi
+/vendor/
+
+# Data lokal dan runtime
+/storage/*
+!/storage/.gitkeep
+/public_html/thumbs/*
+!/public_html/thumbs/.gitkeep
+/backups/
+*.log
+*.sql.gz
+*.zip
+
+# Alat lokal dan berkas sistem
+.freebuff/
+.DS_Store
+Thumbs.db

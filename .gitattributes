@@ -1,0 +1,10 @@
+# Normalisasi akhir baris: teks memakai LF di repository
+* text=auto eol=lf
+
+# Gambar dan file biner tidak diubah
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
