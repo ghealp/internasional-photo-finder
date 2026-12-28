@@ -10,8 +10,13 @@ credentials/
 /vendor/
 
 # Data lokal dan runtime
-/storage/*
-!/storage/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/tmp/*
+!/storage/tmp/.gitkeep
+/storage/backups/*
+!/storage/backups/.gitkeep
+/storage/*.lock
 /public_html/thumbs/*
 !/public_html/thumbs/.gitkeep
 /backups/
