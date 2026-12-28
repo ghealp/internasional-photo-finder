@@ -7,19 +7,19 @@ credentials/
 *.key
 
 # Dependensi
-/vendor/
+vendor/
 
 # Data lokal dan runtime
-/storage/logs/*
-!/storage/logs/.gitkeep
-/storage/tmp/*
-!/storage/tmp/.gitkeep
-/storage/backups/*
-!/storage/backups/.gitkeep
-/storage/*.lock
-/public_html/thumbs/*
-!/public_html/thumbs/.gitkeep
-/backups/
+storage/logs/*
+!storage/logs/.gitkeep
+storage/tmp/*
+!storage/tmp/.gitkeep
+storage/backups/*
+!storage/backups/.gitkeep
+storage/*.lock
+public_html/thumbs/*
+!public_html/thumbs/.gitkeep
+backups/
 *.log
 *.sql.gz
 *.zip
