@@ -1,0 +1,74 @@
+/*
+ * tokens.css - Token desain Internasional Photo Finder (DESIGN.md bagian 3).
+ * Semua warna, font, radius, dan ukuran diambil dari sini.
+ */
+:root {
+  /* Warna (DESIGN.md 3.2) */
+  --c-primary: #F88000;
+  --c-primary-text: #B85400;
+  --c-amber: #F8A000;
+  --c-yellow: #FDC12A;
+  --c-heading: #384048;
+  --c-text: #494949;
+  --c-link: #135E9E;
+  --c-bg-soft: #F5FCFF;
+  --c-bg-dark: #262626;
+  --c-border: #E3EEF4;
+  --c-success: #2FB44A;
+  --c-white: #FFFFFF;
+  --c-danger-bg: #FDECEC;
+  --c-danger-text: #8A1F1F;
+  --c-success-bg: #E8F7EC;
+  --c-success-text: #1E6B32;
+
+  /* Gradien dan bayangan */
+  --gradient-cta: linear-gradient(90deg, #F88000, #FBB12C);
+  --shadow-card: 0 10px 40px rgba(38, 38, 38, .07);
+
+  /* Font (DESIGN.md 3.3) */
+  --font-main: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Ukuran font responsif: desktop >= 1200 */
+  --fs-h1: 62px;   --lh-h1: 70px;
+  --fs-h2: 38px;   --lh-h2: 46px;
+  --fs-h3: 28px;   --lh-h3: 36px;
+  --fs-h4: 32px;   --lh-h4: 40px;
+  --fs-h5: 18px;   --lh-h5: 26px;
+  --fs-body: 16px; --lh-body: 26px;
+  --fs-small: 13px; --lh-small: 22px;
+  --fs-menu: 15px; --lh-menu: 24px;
+  --fs-btn: 14px;  --lh-btn: 20px;
+
+  /* Bentuk dan jarak (DESIGN.md 3.4) */
+  --radius-card: 20px;
+  --radius-image: 16px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --container-max: 1140px;
+  --section-space: 100px;
+  --accent-line: 3px;
+}
+
+/* Tablet: 768-991 */
+@media (max-width: 991.98px) {
+  :root {
+    --fs-h1: 46px; --lh-h1: 54px;
+    --fs-h2: 32px; --lh-h2: 40px;
+    --fs-h3: 26px; --lh-h3: 34px;
+    --fs-h4: 28px; --lh-h4: 36px;
+  }
+}
+
+/* Mobile: <768 */
+@media (max-width: 767.98px) {
+  :root {
+    --fs-h1: 34px; --lh-h1: 42px;
+    --fs-h2: 28px; --lh-h2: 36px;
+    --fs-h3: 24px; --lh-h3: 32px;
+    --fs-h4: 24px; --lh-h4: 32px;
+    --fs-h5: 17px; --lh-h5: 25px;
+    --fs-body: 15px; --lh-body: 24px;
+    --fs-small: 13px; --lh-small: 20px;
+    --section-space: 60px;
+  }
+}

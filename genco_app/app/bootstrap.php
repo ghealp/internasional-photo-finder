@@ -71,8 +71,16 @@ set_exception_handler(static function (Throwable $e) use ($appDebug, $writeLog):
     if ($appDebug) {
         echo '<pre>' . htmlspecialchars((string) $e, ENT_QUOTES, 'UTF-8') . '</pre>';
     } else {
-        echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Terjadi Kesalahan</title></head>'
-            . '<body><h1>Terjadi kesalahan</h1><p>Silakan coba lagi beberapa saat lagi.</p></body></html>';
+        try {
+            \App\Core\View::render('public/error', [
+                'title' => 'Terjadi Kesalahan',
+                'status' => 500,
+                'message' => 'Terjadi kendala. Silakan coba lagi beberapa saat lagi.',
+            ], 'layout');
+        } catch (Throwable $inner) {
+            echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Terjadi Kesalahan</title></head>'
+                . '<body><h1>Terjadi kesalahan</h1><p>Silakan coba lagi beberapa saat lagi.</p></body></html>';
+        }
     }
     exit;
 });

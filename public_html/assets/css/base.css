@@ -1,0 +1,134 @@
+/*
+ * base.css - Reset, tipografi, tautan, tombol, dan form dasar.
+ * Muat setelah tokens.css dan Bootstrap.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 .5em;
+  font-family: var(--font-main);
+  color: var(--c-heading);
+  font-weight: 600;
+}
+
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+h5 { font-size: var(--fs-h5); line-height: var(--lh-h5); }
+
+p { margin: 0 0 1em; }
+
+a {
+  color: var(--c-link);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+a:hover { color: var(--c-primary-text); }
+
+img { max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 2px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+/* Judul section dua warna: "Event Wisuda *Terbaru*" */
+.section-title { margin-bottom: 0; }
+.section-title span { color: var(--c-primary); }
+
+.text-small { font-size: var(--fs-small); line-height: var(--lh-small); }
+.text-accent { color: var(--c-primary-text); }
+
+/* Tombol (DESIGN.md bagian 7) */
+.btn-main,
+.btn-outline,
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 28px;
+  font-family: var(--font-main);
+  font-size: var(--fs-btn);
+  line-height: var(--lh-btn);
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.btn-main {
+  background: var(--c-primary);
+  color: var(--c-bg-dark);
+}
+.btn-main:hover {
+  background: var(--c-amber);
+  color: var(--c-bg-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--c-primary);
+  color: var(--c-primary-text);
+}
+.btn-outline:hover {
+  background: var(--c-primary);
+  color: var(--c-bg-dark);
+}
+
+.btn-blue {
+  background: var(--c-link);
+  color: var(--c-white);
+  border-radius: var(--radius-input);
+}
+.btn-blue:hover {
+  background: var(--c-primary-text);
+  color: var(--c-white);
+}
+
+/* Form dasar */
+.form-label { display: block; margin-bottom: 6px; font-weight: 500; color: var(--c-heading); }
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-input);
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(248, 128, 0, .15);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--c-bg-dark);
+  color: var(--c-white);
+  padding: 8px 16px;
+  z-index: 1100;
+}
+.skip-link:focus { left: 8px; top: 8px; color: var(--c-white); }

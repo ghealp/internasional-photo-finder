@@ -1,0 +1,375 @@
+/*
+ * components.css - Header, menu, footer, flash, tombol WhatsApp, kartu, chip.
+ * Mengikuti DESIGN.md bagian 4, 7, dan 10.
+ */
+
+/* ---------- Flash message ---------- */
+.flash-list { padding-top: 16px; }
+.flash {
+  padding: 12px 16px;
+  border-radius: var(--radius-input);
+  margin-bottom: 12px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.flash-success { background: var(--c-success-bg); color: var(--c-success-text); }
+.flash-error { background: var(--c-danger-bg); color: var(--c-danger-text); }
+
+/* ---------- Header (DESIGN.md 4.1) ---------- */
+.site-header {
+  background: var(--c-white);
+  position: relative;
+  z-index: 1000;
+}
+.site-header.is-sticky {
+  position: sticky;
+  top: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.header-logo { display: inline-flex; flex-shrink: 0; }
+.header-logo img { height: 44px; width: auto; }
+
+.header-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  flex: 1;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-text);
+  max-width: 260px;
+}
+a.info-item:hover .info-label { color: var(--c-primary-text); }
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: var(--c-primary);
+}
+.info-icon svg { width: 26px; height: 26px; }
+.info-label { display: block; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--c-heading); }
+.info-value { display: block; font-size: 13px; line-height: 19px; color: var(--c-text); }
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-input);
+  color: var(--c-link);
+  cursor: pointer;
+}
+.menu-toggle svg { width: 24px; height: 24px; }
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu > li { position: relative; }
+.menu > li > a,
+.menu > li > .menu-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  font-size: var(--fs-menu);
+  line-height: var(--lh-menu);
+  font-weight: 500;
+  color: var(--c-link);
+  background: none;
+  border: 0;
+  border-bottom: var(--accent-line) solid transparent;
+  cursor: pointer;
+  font-family: var(--font-main);
+}
+.menu > li > a:hover,
+.menu > li > .menu-drop-toggle:hover,
+.menu > li.is-active > a {
+  color: var(--c-primary-text);
+  border-bottom-color: var(--c-primary);
+}
+.menu-caret { width: 12px; height: 12px; }
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-card);
+  z-index: 1010;
+}
+.menu > li.is-open > .menu-dropdown { display: block; }
+.menu-dropdown a {
+  display: block;
+  padding: 8px 18px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--c-link);
+}
+.menu-dropdown a:hover { background: var(--c-bg-soft); color: var(--c-primary-text); }
+
+.socials { display: flex; align-items: center; gap: 8px; }
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--c-primary);
+  border-radius: 50%;
+  color: var(--c-primary-text);
+  transition: background-color .2s ease, color .2s ease;
+}
+.social-link svg { width: 16px; height: 16px; }
+.social-link:hover { background: var(--c-primary); color: var(--c-bg-dark); }
+
+/* ---------- Menu mobile ---------- */
+.mobile-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(38, 38, 38, .5);
+  z-index: 1040;
+}
+.mobile-backdrop.is-open { display: block; }
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 86vw);
+  padding: 20px;
+  background: var(--c-white);
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform .25s ease;
+  z-index: 1050;
+}
+.mobile-menu.is-open { transform: translateX(0); }
+.mobile-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.mobile-menu-head img { height: 32px; width: auto; }
+.mobile-close {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--c-heading);
+  cursor: pointer;
+}
+.mobile-close svg { width: 24px; height: 24px; }
+
+.mobile-nav { list-style: none; margin: 0 0 16px; padding: 0; }
+.mobile-nav a,
+.mobile-nav .menu-drop-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--c-link);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--c-border);
+  font-family: var(--font-main);
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-nav .menu-dropdown {
+  position: static;
+  display: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0 0 0 12px;
+  min-width: 0;
+}
+.mobile-nav .is-open > .menu-dropdown { display: block; }
+.mobile-nav .menu-dropdown a { border-bottom: 0; font-size: 15px; min-height: 40px; }
+
+.mobile-contact { margin: 16px 0; padding-top: 16px; border-top: 1px solid var(--c-border); }
+.mobile-contact .info-item { max-width: none; margin-bottom: 12px; }
+
+/* ---------- Section dan kartu ---------- */
+.section { padding: var(--section-space) 0; }
+.section-soft { background: var(--c-bg-soft); }
+
+.card-soft {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 500;
+  color: var(--c-primary-text);
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Halaman error ---------- */
+.error-page { text-align: center; padding: 72px 0; }
+.error-code {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  color: var(--c-primary);
+  margin-bottom: 8px;
+}
+
+/* ---------- Footer (DESIGN.md 4.2) ---------- */
+.site-footer {
+  background: var(--c-bg-soft);
+  padding-top: 64px;
+  margin-top: var(--section-space);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 40px;
+}
+.footer-logo { display: inline-block; margin-bottom: 14px; }
+.footer-logo img { height: 40px; width: auto; }
+.footer-tagline { font-size: var(--fs-small); line-height: var(--lh-small); margin-bottom: 16px; }
+.footer-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--c-heading);
+  margin-bottom: 14px;
+}
+.footer-list { list-style: none; margin: 0; padding: 0; }
+.footer-list li { margin-bottom: 8px; }
+.footer-list a {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--c-link);
+}
+.footer-list a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 2px;
+  background: var(--c-primary);
+}
+.footer-list a:hover { color: var(--c-primary-text); }
+.footer-contact .info-item { max-width: none; margin-bottom: 12px; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--c-border);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.footer-bottom-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-bottom-links a { color: var(--c-link); }
+
+/* ---------- Tombol WhatsApp melayang (DESIGN.md 4.3) ---------- */
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--c-success);
+  color: var(--c-white);
+  box-shadow: var(--shadow-card);
+  z-index: 1030;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.wa-float:hover { background: #1E8E3A; color: var(--c-white); transform: scale(1.05); }
+.wa-float svg { width: 30px; height: 30px; }
+
+/* ---------- Responsif header/footer ---------- */
+@media (max-width: 1199.98px) {
+  .header-info { gap: 16px; }
+  .info-item { max-width: 210px; }
+}
+
+@media (max-width: 991.98px) {
+  .header-info,
+  .header-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .header-top { border-bottom: 0; }
+  .header-logo img { height: 36px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 767.98px) {
+  .header-logo img { height: 32px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .wa-float { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+}

@@ -121,12 +121,17 @@ final class Router
     private function renderError(int $status, string $title, string $message): void
     {
         header('Content-Type: text/html; charset=UTF-8');
-        echo '<!doctype html><html lang="id"><head><meta charset="utf-8">'
-            . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            . '<title>' . $status . ' - ' . e($title) . '</title></head>'
-            . '<body style="font-family:sans-serif;text-align:center;padding:48px 16px">'
-            . '<h1>' . $status . '</h1><p>' . e($title) . '</p><p>' . e($message) . '</p>'
-            . '<p><a href="' . e(url('/')) . '">Kembali ke beranda</a></p></body></html>';
+        try {
+            View::render('public/error', [
+                'title' => $title,
+                'status' => $status,
+                'message' => $message,
+            ], 'layout');
+        } catch (\Throwable $e) {
+            echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>' . $status . '</title></head>'
+                . '<body><h1>' . $status . ' - ' . e($title) . '</h1><p>' . e($message) . '</p>'
+                . '<p><a href="' . e(url('/')) . '">Kembali ke beranda</a></p></body></html>';
+        }
     }
 
     private static function currentPath(): string

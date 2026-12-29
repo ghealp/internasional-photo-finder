@@ -1,0 +1,5 @@
+/*
+ * pages.css - Gaya khusus per halaman. Diisi saat halaman dibuat (Fase 3 ke atas).
+ * Untuk sekarang hanya penyesuaian kecil halaman error.
+ */
+.error-page .btn-main { margin-top: 8px; }

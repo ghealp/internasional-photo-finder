@@ -105,11 +105,11 @@ RewriteRule ^ index.php [L]
 
 ### 1.6 Layout dasar dan design system (±8–10 jam)
 - [ ] Verifikasi font dan ukuran pada preview Shelly (`DESIGN.md` bagian 11), perbarui tabel 3.3.
-- [ ] `assets/css/tokens.css`, `base.css`, `components.css`; muat Poppins (self-host atau Google Fonts).
-- [ ] `Views/layout.php` publik mengikuti `DESIGN.md` bagian 4: header 2 baris (logo, info kontak, menu, ikon sosial), menu mobile, footer 4 kolom, tombol WhatsApp melayang.
-- [ ] `Views/layout.php` admin: Bootstrap standar dengan logo dan warna primer.
-- [ ] Flash message, halaman 404/500, favicon.
-- [ ] Jalankan migrasi `002_design_fields.sql` (`DESIGN.md` bagian 9).
+- [x] `assets/css/tokens.css`, `base.css`, `components.css`; muat Poppins (self-host atau Google Fonts).
+- [x] `Views/layout.php` publik mengikuti `DESIGN.md` bagian 4: header 2 baris (logo, info kontak, menu, ikon sosial), menu mobile, footer 4 kolom, tombol WhatsApp melayang.
+- [x] `Views/layout.php` admin: Bootstrap standar dengan logo dan warna primer.
+- [x] Flash message, halaman 404/500, favicon.
+- [x] Jalankan migrasi `002_design_fields.sql` (`DESIGN.md` bagian 9).
 
 ### 1.7 Deploy pertama ke staging (±2 jam)
 - [ ] Unggah kode di luar `public_html`, isi `.env` staging, `composer install --no-dev --optimize-autoloader`.
