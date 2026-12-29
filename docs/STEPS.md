@@ -256,12 +256,12 @@ final class FaceService
 - [x] Foto tanpa wajah tetap `done` dengan `faces_count = 0` (tetap bisa dijual bila perlu; keputusan produk).
 
 ### 2.6 Worker cron (±4–5 jam)
-- [ ] `cron/worker.php` dengan **file lock**, batas waktu ±50 detik, memori 512M (lihat `RULES.md` bagian 7).
-- [ ] Urutan kerja per eksekusi: (1) proses event dengan `sync_requested = 1`, (2) ambil foto `pending` satu per satu, (3) selesai.
-- [ ] Per foto: set `processing` → download → resize → `indexPhoto` → simpan `faces` → thumbnail → `done`.
-- [ ] Error: catat `error_message`, `index_attempts++`; kembali `pending` bila < 3 kali, selain itu `failed`.
-- [ ] Foto yang tersangkut `processing` > 10 menit dikembalikan ke `pending`.
-- [ ] Bila tidak ada `pending` tersisa → event `active`.
+- [x] `cron/worker.php` dengan **file lock**, batas waktu ±50 detik, memori 512M (lihat `RULES.md` bagian 7).
+- [x] Urutan kerja per eksekusi: (1) proses event dengan `sync_requested = 1`, (2) ambil foto `pending` satu per satu, (3) selesai.
+- [x] Per foto: set `processing` → download → resize → `indexPhoto` → simpan `faces` → thumbnail → `done`.
+- [x] Error: catat `error_message`, `index_attempts++`; kembali `pending` bila < 3 kali, selain itu `failed`.
+- [x] Foto yang tersangkut `processing` > 10 menit dikembalikan ke `pending` (kolom `processing_started_at`, migrasi 003).
+- [x] Bila tidak ada `pending` tersisa → event `active`.
 - [ ] Pasang cron di cPanel (perintah ada di `RULES.md` bagian 7).
 
 ### 2.7 Halaman progres (±2 jam)

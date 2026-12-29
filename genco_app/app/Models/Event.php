@@ -128,6 +128,28 @@ final class Event
         );
     }
 
+    /** @return list<int> ID event yang sedang indexing */
+    public static function indexingIds(): array
+    {
+        $ids = Database::query("SELECT id FROM events WHERE status = 'indexing'")->fetchAll(PDO::FETCH_COLUMN);
+        return array_map('intval', $ids);
+    }
+
+    /** Bila tidak ada foto pending/processing tersisa, event pindah ke active (STEPS.md 2.6). */
+    public static function activateIfDone(int $id): void
+    {
+        $remaining = (int) Database::query(
+            "SELECT COUNT(*) FROM photos WHERE event_id = ? AND index_status IN ('pending','processing')",
+            [$id]
+        )->fetchColumn();
+        if ($remaining === 0) {
+            Database::query(
+                "UPDATE events SET status = 'active' WHERE id = ? AND status = 'indexing'",
+                [$id]
+            );
+        }
+    }
+
     /** @param array<string,mixed> $data */
     public static function update(int $id, array $data): void
     {
