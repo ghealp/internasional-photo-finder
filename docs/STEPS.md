@@ -95,8 +95,8 @@ RewriteRule ^ index.php [L]
 
 ### 1.4 Database (±1–2 jam)
 - [ ] Buat database di staging, jalankan `database/schema.sql` dari `PROJECT.md` bagian 8.
-- [ ] Isi awal tabel `settings` (watermark_text, consent_version, consent_text, ship_origin_label, retention_default_days).
-- [ ] Skrip `database/seed_admin.php` (CLI) untuk membuat akun admin pertama dengan `password_hash`.
+- [x] Isi awal tabel `settings` (watermark_text, consent_version, consent_text, ship_origin_label, retention_default_days).
+- [x] Skrip `database/seed_admin.php` (CLI) untuk membuat akun admin pertama dengan `password_hash`.
 
 ### 1.5 Autentikasi admin (±3–4 jam)
 - [ ] `Core/Auth` (login, logout, `requireAdmin()`), `Core/RateLimiter` (tabel `rate_limits`).
