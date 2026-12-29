@@ -52,6 +52,11 @@ $statusLabels = [
                             <td><span class="badge text-bg-<?= e($color) ?>"><?= e($label) ?></span></td>
                             <td class="text-end text-nowrap">
                                 <a class="btn btn-sm btn-outline-primary" href="<?= e(url('/admin/events/' . (int) $event['id'])) ?>">Ubah</a>
+                                <form method="post" action="<?= e(url('/admin/events/' . (int) $event['id'] . '/sync')) ?>" class="d-inline">
+                                    <?= \App\Core\Csrf::field() ?>
+                                    <button type="submit" class="btn btn-sm btn-outline-success"
+                                        <?= empty($event['drive_folder_id']) || $event['status'] === 'archived' ? 'disabled title="Isi ID folder Google Drive dulu"' : '' ?>>Sinkron</button>
+                                </form>
                             </td>
                         </tr>
                     <?php endforeach; ?>

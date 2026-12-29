@@ -12,6 +12,7 @@ use App\Controllers\Admin\EventController;
 use App\Core\Csrf;
 use App\Core\Router;
 
+define('GENCO_PUBLIC_DIR', __DIR__);
 require __DIR__ . '/../genco_app/app/bootstrap.php';
 
 $router = new Router();
@@ -35,5 +36,6 @@ $router->get('/admin/events/new', [EventController::class, 'create']);
 $router->post('/admin/events', [EventController::class, 'store']);
 $router->get('/admin/events/{id}', [EventController::class, 'edit']);
 $router->post('/admin/events/{id}', [EventController::class, 'update']);
+$router->post('/admin/events/{id}/sync', [EventController::class, 'sync']);
 
 $router->dispatch();

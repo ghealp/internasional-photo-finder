@@ -87,6 +87,27 @@ final class EventController
         redirect('/admin/events');
     }
 
+    /** Minta sinkron folder Drive: worker membaca folder lalu mengisi tabel photos. */
+    public function sync(string $id): void
+    {
+        Auth::requireAdmin();
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            flash('error', 'Event tidak ditemukan.');
+            redirect('/admin/events');
+        }
+
+        $folderId = (string) ($event['drive_folder_id'] ?? '');
+        if ($folderId === '' || preg_match('/^[A-Za-z0-9_-]+$/', $folderId) !== 1) {
+            flash('error', 'Isi ID folder Google Drive yang valid dulu sebelum sinkron.');
+            redirect('/admin/events');
+        }
+
+        Event::requestSync((int) $event['id']);
+        flash('success', 'Sinkron diminta. Worker akan memproses dalam ±1 menit.');
+        redirect('/admin/events');
+    }
+
     /** @param array<string,mixed>|null $event @param array<string,string> $input @param list<string> $errors */
     private function renderForm(?array $event, array $input, array $errors, int $status = 200): void
     {

@@ -25,7 +25,7 @@ final class Event
     {
         $row = Database::query(
             'SELECT id, university_name, name, slug, event_date, drive_folder_id, status,
-                    price_single, price_all, retention_until, created_at
+                    sync_requested, last_synced_at, price_single, price_all, retention_until, created_at
              FROM events WHERE id = ? LIMIT 1',
             [$id]
         )->fetch();
@@ -85,6 +85,47 @@ final class Event
             ]
         );
         return (int) Database::pdo()->lastInsertId();
+    }
+
+    /** Minta worker menyinkronkan folder Drive event ini. */
+    public static function requestSync(int $id): void
+    {
+        Database::query(
+            "UPDATE events SET sync_requested = 1,
+                status = IF(status = 'draft', 'syncing', status)
+             WHERE id = ?",
+            [$id]
+        );
+    }
+
+    /** @return list<array<string,mixed>> event yang menunggu sinkron, urut id */
+    public static function pendingSync(): array
+    {
+        return Database::query(
+            'SELECT id, drive_folder_id, status FROM events WHERE sync_requested = 1 ORDER BY id'
+        )->fetchAll();
+    }
+
+    /** Tandai sinkron selesai: reset permintaan, simpan waktu, pindah status syncing -> indexing. */
+    public static function markSynced(int $id): void
+    {
+        Database::query(
+            "UPDATE events SET sync_requested = 0, last_synced_at = NOW(),
+                status = IF(status = 'syncing', 'indexing', status)
+             WHERE id = ?",
+            [$id]
+        );
+    }
+
+    /** Sinkron gagal: reset permintaan dan kembalikan status syncing -> draft agar bisa dicoba lagi. */
+    public static function failSync(int $id): void
+    {
+        Database::query(
+            "UPDATE events SET sync_requested = 0,
+                status = IF(status = 'syncing', 'draft', status)
+             WHERE id = ?",
+            [$id]
+        );
     }
 
     /** @param array<string,mixed> $data */

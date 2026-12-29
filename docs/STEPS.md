@@ -127,8 +127,8 @@ RewriteRule ^ index.php [L]
 - [x] Slug otomatis (unik). Validasi `drive_folder_id` dengan regex `^[A-Za-z0-9_-]+$`.
 
 ### 2.2 DriveService (±4–5 jam)
-- [ ] Buat `DriveService` (list rekursif + download + stream).
-- [ ] Hanya JPEG dan PNG yang diindeks (Rekognition mendukung dua format ini); file lain dicatat sebagai dilewati.
+- [x] Buat `DriveService` (list rekursif + download + stream).
+- [x] Hanya JPEG dan PNG yang diindeks (Rekognition mendukung dua format ini); file lain dicatat sebagai dilewati.
 
 ```php
 final class DriveService
@@ -187,18 +187,18 @@ final class DriveService
 }
 ```
 
-- [ ] Skrip uji `cron/test_drive.php`: tampilkan 10 nama file pertama dari folder contoh.
+- [x] Skrip uji `cron/test_drive.php`: tampilkan 10 nama file pertama dari folder contoh.
 
 ### 2.3 Sinkron folder → tabel `photos` (±2–3 jam)
-- [ ] Tombol **Sinkron** di admin: set `events.sync_requested = 1`.
-- [ ] Worker (langkah 2.6) membaca `listImages()` lalu `INSERT IGNORE INTO photos` (unik `event_id + drive_file_id`), status `pending`.
-- [ ] Simpan `last_synced_at`. Foto baru di Drive yang muncul belakangan bisa disinkron ulang tanpa menduplikasi.
+- [x] Tombol **Sinkron** di admin: set `events.sync_requested = 1`.
+- [x] Worker (langkah 2.6) membaca `listImages()` lalu `INSERT IGNORE INTO photos` (unik `event_id + drive_file_id`), status `pending`.
+- [x] Simpan `last_synced_at`. Foto baru di Drive yang muncul belakangan bisa disinkron ulang tanpa menduplikasi.
 
 ### 2.4 ImageService (±4–5 jam)
-- [ ] Fungsi `resizeForIndex(bytes): bytes` → sisi panjang maks 1600 px, JPEG kualitas ±85.
-- [ ] Fungsi `makeWatermarkedPreview(bytes, outPath)` → sisi panjang ±800 px, watermark berulang/diagonal (teks dari `settings.watermark_text` atau `assets/watermark.png`), JPEG kualitas ±70.
-- [ ] Nama file thumbnail acak: `hash_hmac('sha256', (string)$photoId, $_ENV['APP_KEY'])` dipotong, disimpan di `public_html/thumbs/{event_id}/`.
-- [ ] Gunakan Imagick bila ada, GD bila tidak. Bebaskan memori setelah tiap gambar.
+- [x] Fungsi `resizeForIndex(bytes): bytes` → sisi panjang maks 1600 px, JPEG kualitas ±85.
+- [x] Fungsi `makeWatermarkedPreview(bytes, outPath)` → sisi panjang ±800 px, watermark berulang/diagonal (teks dari `settings.watermark_text` atau `assets/watermark.png`), JPEG kualitas ±70.
+- [x] Nama file thumbnail acak: `hash_hmac('sha256', (string)$photoId, $_ENV['APP_KEY'])` dipotong, disimpan di `public_html/thumbs/{event_id}/`.
+- [x] Gunakan Imagick bila ada, GD bila tidak. Bebaskan memori setelah tiap gambar.
 
 ### 2.5 FaceService — indexing (±3–4 jam)
 
