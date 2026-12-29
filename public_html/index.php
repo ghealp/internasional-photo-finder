@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\EventController;
 use App\Core\Csrf;
 use App\Core\Router;
 
@@ -27,5 +28,12 @@ $router->get('/admin/login', [AuthController::class, 'showLogin']);
 $router->post('/admin/login', [AuthController::class, 'login']);
 $router->post('/admin/logout', [AuthController::class, 'logout']);
 $router->get('/admin', [DashboardController::class, 'index']);
+
+// Admin: event
+$router->get('/admin/events', [EventController::class, 'index']);
+$router->get('/admin/events/new', [EventController::class, 'create']);
+$router->post('/admin/events', [EventController::class, 'store']);
+$router->get('/admin/events/{id}', [EventController::class, 'edit']);
+$router->post('/admin/events/{id}', [EventController::class, 'update']);
 
 $router->dispatch();

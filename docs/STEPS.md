@@ -94,7 +94,7 @@ RewriteRule ^ index.php [L]
 - [x] Helper: `redirect()`, `json()`, `flash()`, `url()`.
 
 ### 1.4 Database (±1–2 jam)
-- [ ] Buat database di staging, jalankan `database/schema.sql` dari `PROJECT.md` bagian 8.
+- [x] Buat database di staging, jalankan `database/schema.sql` dari `PROJECT.md` bagian 8.
 - [x] Isi awal tabel `settings` (watermark_text, consent_version, consent_text, ship_origin_label, retention_default_days).
 - [x] Skrip `database/seed_admin.php` (CLI) untuk membuat akun admin pertama dengan `password_hash`.
 
@@ -112,9 +112,9 @@ RewriteRule ^ index.php [L]
 - [x] Jalankan migrasi `002_design_fields.sql` (`DESIGN.md` bagian 9).
 
 ### 1.7 Deploy pertama ke staging (±2 jam)
-- [ ] Unggah kode di luar `public_html`, isi `.env` staging, `composer install --no-dev --optimize-autoloader`.
-- [ ] Pastikan `storage/` dan `public_html/thumbs/` bisa ditulis.
-- [ ] Uji `https://staging.../admin/login` berfungsi; uji `https://staging.../.env` → **harus ditolak**.
+- [x] Unggah kode di luar `public_html`, isi `.env` staging, `composer install --no-dev --optimize-autoloader`.
+- [x] Pastikan `storage/` dan `public_html/thumbs/` bisa ditulis.
+- [x] Uji `https://staging.../admin/login` berfungsi; uji `https://staging.../.env` → **harus ditolak**.
 
 **Selesai (DoD Minggu 1):** admin bisa login di staging, HTTPS aktif, `.env` tidak bisa diakses, log tertulis saat ada error, skema DB terpasang.
 
@@ -123,8 +123,8 @@ RewriteRule ^ index.php [L]
 ## FASE 2 — Sinkron Drive dan indexing wajah (Minggu 2)
 
 ### 2.1 CRUD event di admin (±3 jam)
-- [ ] `/admin/events` (daftar), form tambah/ubah: universitas, nama, tanggal, `drive_folder_id`, `price_single`, `price_all`, `retention_until`.
-- [ ] Slug otomatis (unik). Validasi `drive_folder_id` dengan regex `^[A-Za-z0-9_-]+$`.
+- [x] `/admin/events` (daftar), form tambah/ubah: universitas, nama, tanggal, `drive_folder_id`, `price_single`, `price_all`, `retention_until`.
+- [x] Slug otomatis (unik). Validasi `drive_folder_id` dengan regex `^[A-Za-z0-9_-]+$`.
 
 ### 2.2 DriveService (±4–5 jam)
 - [ ] Buat `DriveService` (list rekursif + download + stream).

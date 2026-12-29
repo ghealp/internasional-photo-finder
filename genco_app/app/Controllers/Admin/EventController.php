@@ -1,0 +1,206 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers\Admin;
+
+use App\Core\Auth;
+use App\Core\View;
+use App\Models\Event;
+
+/** CRUD event di admin (STEPS.md 2.1). */
+final class EventController
+{
+    public function index(): void
+    {
+        Auth::requireAdmin();
+
+        View::render('admin/events/index', [
+            'title' => 'Event',
+            'active' => 'events',
+            'admin' => Auth::user(),
+            'events' => Event::all(),
+        ], 'admin/layout');
+    }
+
+    public function create(): void
+    {
+        Auth::requireAdmin();
+        $this->renderForm(null, $this->emptyInput(), []);
+    }
+
+    public function store(): void
+    {
+        Auth::requireAdmin();
+        $input = $this->input();
+        [$data, $errors] = $this->validate($input);
+
+        if ($errors !== []) {
+            $this->renderForm(null, $input, $errors, 422);
+            return;
+        }
+
+        $data['slug'] = Event::uniqueSlug($data['university_name'] . ' ' . $data['name']);
+        Event::create($data);
+        flash('success', 'Event berhasil ditambahkan.');
+        redirect('/admin/events');
+    }
+
+    public function edit(string $id): void
+    {
+        Auth::requireAdmin();
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            flash('error', 'Event tidak ditemukan.');
+            redirect('/admin/events');
+        }
+
+        $this->renderForm($event, [
+            'university_name' => (string) $event['university_name'],
+            'name' => (string) $event['name'],
+            'event_date' => (string) ($event['event_date'] ?? ''),
+            'drive_folder_id' => (string) ($event['drive_folder_id'] ?? ''),
+            'price_single' => (string) $event['price_single'],
+            'price_all' => $event['price_all'] === null ? '' : (string) $event['price_all'],
+            'retention_until' => (string) ($event['retention_until'] ?? ''),
+        ], []);
+    }
+
+    public function update(string $id): void
+    {
+        Auth::requireAdmin();
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            flash('error', 'Event tidak ditemukan.');
+            redirect('/admin/events');
+        }
+
+        $input = $this->input();
+        [$data, $errors] = $this->validate($input);
+        if ($errors !== []) {
+            $this->renderForm($event, $input, $errors, 422);
+            return;
+        }
+
+        // Slug tidak diubah saat edit agar tautan yang sudah dibagikan tetap berlaku.
+        Event::update((int) $event['id'], $data);
+        flash('success', 'Event berhasil diperbarui.');
+        redirect('/admin/events');
+    }
+
+    /** @param array<string,mixed>|null $event @param array<string,string> $input @param list<string> $errors */
+    private function renderForm(?array $event, array $input, array $errors, int $status = 200): void
+    {
+        http_response_code($status);
+        View::render('admin/events/form', [
+            'title' => $event === null ? 'Tambah Event' : 'Ubah Event',
+            'active' => 'events',
+            'admin' => Auth::user(),
+            'event' => $event,
+            'input' => $input,
+            'errors' => $errors,
+        ], 'admin/layout');
+    }
+
+    /** @return array<string,string> */
+    private function emptyInput(): array
+    {
+        return [
+            'university_name' => '',
+            'name' => '',
+            'event_date' => '',
+            'drive_folder_id' => '',
+            'price_single' => '',
+            'price_all' => '',
+            'retention_until' => '',
+        ];
+    }
+
+    /** @return array<string,string> */
+    private function input(): array
+    {
+        $out = [];
+        foreach (array_keys($this->emptyInput()) as $key) {
+            $out[$key] = trim((string) ($_POST[$key] ?? ''));
+        }
+        return $out;
+    }
+
+    /**
+     * Validasi input form event di server.
+     * @param array<string,string> $input
+     * @return array{0:array<string,mixed>, 1:list<string>}
+     */
+    private function validate(array $input): array
+    {
+        $errors = [];
+        $university = $input['university_name'];
+        $name = $input['name'];
+
+        if ($university === '' || mb_strlen($university) > 150) {
+            $errors[] = 'Nama universitas wajib diisi, maksimal 150 karakter.';
+        }
+        if ($name === '' || mb_strlen($name) > 150) {
+            $errors[] = 'Nama event wajib diisi, maksimal 150 karakter.';
+        }
+
+        $eventDate = $this->validDate($input['event_date']);
+        if ($input['event_date'] !== '' && $eventDate === null) {
+            $errors[] = 'Tanggal event tidak valid.';
+        }
+        $retention = $this->validDate($input['retention_until']);
+        if ($input['retention_until'] !== '' && $retention === null) {
+            $errors[] = 'Tanggal retensi tidak valid.';
+        }
+
+        $folderId = $input['drive_folder_id'];
+        if ($folderId !== '' && (strlen($folderId) > 100 || preg_match('/^[A-Za-z0-9_-]+$/', $folderId) !== 1)) {
+            $errors[] = 'ID folder Google Drive hanya boleh huruf, angka, garis bawah, dan tanda hubung.';
+        }
+
+        $priceSingle = $this->validRupiah($input['price_single'], true);
+        if ($priceSingle === null) {
+            $errors[] = 'Harga per foto wajib diisi, bilangan bulat 0 atau lebih.';
+        }
+        $priceAll = null;
+        if ($input['price_all'] !== '') {
+            $priceAll = $this->validRupiah($input['price_all'], false);
+            if ($priceAll === null) {
+                $errors[] = 'Harga paket semua foto harus bilangan bulat 0 atau lebih.';
+            }
+        }
+
+        $data = [
+            'university_name' => $university,
+            'name' => $name,
+            'event_date' => $input['event_date'] === '' ? null : $eventDate,
+            'drive_folder_id' => $folderId === '' ? null : $folderId,
+            'price_single' => $priceSingle ?? 0,
+            'price_all' => $priceAll,
+            'retention_until' => $input['retention_until'] === '' ? null : $retention,
+        ];
+        return [$data, $errors];
+    }
+
+    private function validDate(string $value): ?string
+    {
+        if ($value === '') {
+            return null;
+        }
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        if ($date === false || $date->format('Y-m-d') !== $value) {
+            return null;
+        }
+        return $value;
+    }
+
+    private function validRupiah(string $value, bool $required): ?int
+    {
+        if ($value === '') {
+            return $required ? null : 0;
+        }
+        if (preg_match('/^\d{1,10}$/', $value) !== 1) {
+            return null;
+        }
+        return (int) $value;
+    }
+}

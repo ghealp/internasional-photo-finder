@@ -42,7 +42,8 @@ $title = (string) ($data['title'] ?? 'Admin');
             </a>
             <?php if (!empty($data['admin'])): ?>
                 <div class="d-flex align-items-center gap-3">
-                    <a class="nav-link d-none d-md-inline" href="<?= e(url('/admin')) ?>">Dashboard</a>
+                    <a class="nav-link d-none d-md-inline<?= ($data['active'] ?? '') === 'dashboard' || !isset($data['active']) ? ' active' : '' ?>" href="<?= e(url('/admin')) ?>">Dashboard</a>
+                    <a class="nav-link d-none d-md-inline<?= ($data['active'] ?? '') === 'events' ? ' active' : '' ?>" href="<?= e(url('/admin/events')) ?>">Event</a>
                     <span class="text-muted d-none d-lg-inline"><?= e((string) ($data['admin']['name'] ?? '')) ?></span>
                     <form method="post" action="<?= e(url('/admin/logout')) ?>" class="m-0">
                         <?= \App\Core\Csrf::field() ?>
