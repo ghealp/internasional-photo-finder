@@ -99,9 +99,9 @@ RewriteRule ^ index.php [L]
 - [x] Skrip `database/seed_admin.php` (CLI) untuk membuat akun admin pertama dengan `password_hash`.
 
 ### 1.5 Autentikasi admin (±3–4 jam)
-- [ ] `Core/Auth` (login, logout, `requireAdmin()`), `Core/RateLimiter` (tabel `rate_limits`).
-- [ ] Halaman `/admin/login`, `/admin/logout`, `/admin` (dashboard kosong).
-- [ ] Batasi percobaan login; `session_regenerate_id(true)` setelah login.
+- [x] `Core/Auth` (login, logout, `requireAdmin()`), `Core/RateLimiter` (tabel `rate_limits`).
+- [x] Halaman `/admin/login`, `/admin/logout`, `/admin` (dashboard kosong).
+- [x] Batasi percobaan login; `session_regenerate_id(true)` setelah login.
 
 ### 1.6 Layout dasar dan design system (±8–10 jam)
 - [ ] Verifikasi font dan ukuran pada preview Shelly (`DESIGN.md` bagian 11), perbarui tabel 3.3.
