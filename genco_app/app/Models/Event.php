@@ -150,6 +150,15 @@ final class Event
         }
     }
 
+    /** Foto gagal dikembalikan ke antrean: event aktif kembali ke indexing agar worker memprosesnya (STEPS.md 2.7). */
+    public static function resumeIndexing(int $id): void
+    {
+        Database::query(
+            "UPDATE events SET status = 'indexing' WHERE id = ? AND status IN ('active','indexing')",
+            [$id]
+        );
+    }
+
     /** @param array<string,mixed> $data */
     public static function update(int $id, array $data): void
     {

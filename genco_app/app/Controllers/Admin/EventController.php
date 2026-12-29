@@ -6,6 +6,7 @@ namespace App\Controllers\Admin;
 use App\Core\Auth;
 use App\Core\View;
 use App\Models\Event;
+use App\Models\Photo;
 
 /** CRUD event di admin (STEPS.md 2.1). */
 final class EventController
@@ -108,6 +109,55 @@ final class EventController
         redirect('/admin/events');
     }
 
+    /** JSON progres indexing untuk polling JavaScript (STEPS.md 2.7). */
+    public function progress(string $id): void
+    {
+        if (!Auth::check() || Auth::user() === null) {
+            json(['error' => 'Silakan masuk sebagai admin terlebih dahulu.'], 401);
+        }
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            json(['error' => 'Event tidak ditemukan.'], 404);
+        }
+        $p = Photo::progressForEvent((int) $event['id']);
+        json([
+            'event_id' => (int) $event['id'],
+            'status' => (string) $event['status'],
+            'pending' => $p['pending'],
+            'processing' => $p['processing'],
+            'done' => $p['done'],
+            'failed' => $p['failed'],
+            'total' => $p['total'],
+            'processed' => $p['done'] + $p['failed'],
+            'percent' => $p['percent'],
+        ]);
+    }
+
+    /** Tombol "Coba ulang yang gagal": foto failed kembali ke pending (STEPS.md 2.7). */
+    public function retryFailed(string $id): void
+    {
+        Auth::requireAdmin();
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            flash('error', 'Event tidak ditemukan.');
+            redirect('/admin/events');
+        }
+        $eventId = (int) $event['id'];
+        if (in_array((string) $event['status'], ['closed', 'archived'], true)) {
+            flash('error', 'Event sudah ditutup atau diarsipkan. Foto gagal tidak bisa dicoba ulang.');
+            redirect('/admin/events/' . $eventId);
+        }
+
+        $count = Photo::requeueFailed($eventId);
+        if ($count > 0) {
+            Event::resumeIndexing($eventId);
+            flash('success', $count . ' foto gagal dikembalikan ke antrean. Worker akan memproses dalam ±1 menit.');
+        } else {
+            flash('success', 'Tidak ada foto gagal untuk dicoba ulang.');
+        }
+        redirect('/admin/events/' . $eventId);
+    }
+
     /** @param array<string,mixed>|null $event @param array<string,string> $input @param list<string> $errors */
     private function renderForm(?array $event, array $input, array $errors, int $status = 200): void
     {
@@ -117,6 +167,7 @@ final class EventController
             'active' => 'events',
             'admin' => Auth::user(),
             'event' => $event,
+            'progress' => $event === null ? null : Photo::progressForEvent((int) $event['id']),
             'input' => $input,
             'errors' => $errors,
         ], 'admin/layout');

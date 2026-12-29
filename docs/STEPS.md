@@ -265,9 +265,9 @@ final class FaceService
 - [x] Pasang cron di cPanel (perintah ada di `RULES.md` bagian 7).
 
 ### 2.7 Halaman progres (±2 jam)
-- [ ] `/admin/events/{id}` menampilkan jumlah `pending / processing / done / failed` + persentase.
-- [ ] `/admin/events/{id}/progress` mengembalikan JSON; JavaScript memperbaruinya tiap 10 detik.
-- [ ] Tombol "Coba ulang yang gagal".
+- [x] `/admin/events/{id}` menampilkan jumlah `pending / processing / done / failed` + persentase.
+- [x] `/admin/events/{id}/progress` mengembalikan JSON; JavaScript memperbaruinya tiap 10 detik.
+- [x] Tombol "Coba ulang yang gagal".
 
 ### 2.8 Uji (±2 jam)
 - [ ] Uji 50 foto → 1.000 foto. Catat waktu per foto dan jumlah gagal.

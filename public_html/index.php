@@ -37,5 +37,7 @@ $router->post('/admin/events', [EventController::class, 'store']);
 $router->get('/admin/events/{id}', [EventController::class, 'edit']);
 $router->post('/admin/events/{id}', [EventController::class, 'update']);
 $router->post('/admin/events/{id}/sync', [EventController::class, 'sync']);
+$router->get('/admin/events/{id}/progress', [EventController::class, 'progress']);
+$router->post('/admin/events/{id}/retry-failed', [EventController::class, 'retryFailed']);
 
 $router->dispatch();

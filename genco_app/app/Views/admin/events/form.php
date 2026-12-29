@@ -12,6 +12,10 @@ $action = $event === null ? url('/admin/events') : url('/admin/events/' . (int) 
     <a class="btn btn-outline-secondary btn-sm" href="<?= e(url('/admin/events')) ?>">Kembali</a>
 </div>
 
+<?php if ($event !== null && isset($data['progress'])): ?>
+    <?= \App\Core\View::capture('admin/events/progress', $data) ?>
+<?php endif; ?>
+
 <?php if ($data['errors'] !== []): ?>
     <div class="alert alert-danger py-2" role="alert">
         <ul class="mb-0 ps-3">

@@ -84,6 +84,43 @@ final class Photo
         );
     }
 
+    /**
+     * Jumlah foto per status untuk satu event + persentase selesai diproses (STEPS.md 2.7).
+     * Selesai diproses = done + failed; persentase dibulatkan ke bawah agar belum 100% saat masih ada pending.
+     *
+     * @return array{pending:int,processing:int,done:int,failed:int,total:int,percent:int}
+     */
+    public static function progressForEvent(int $eventId): array
+    {
+        $rows = Database::query(
+            'SELECT index_status, COUNT(*) AS n FROM photos WHERE event_id = ? GROUP BY index_status',
+            [$eventId]
+        )->fetchAll();
+        $counts = ['pending' => 0, 'processing' => 0, 'done' => 0, 'failed' => 0];
+        foreach ($rows as $row) {
+            $status = (string) $row['index_status'];
+            if (isset($counts[$status])) {
+                $counts[$status] = (int) $row['n'];
+            }
+        }
+        $total = array_sum($counts);
+        $processed = $counts['done'] + $counts['failed'];
+        $counts['total'] = $total;
+        $counts['percent'] = $total > 0 ? (int) floor($processed * 100 / $total) : 0;
+        return $counts;
+    }
+
+    /** Kembalikan foto failed ke pending dengan jatah percobaan baru (tombol coba ulang, STEPS.md 2.7). */
+    public static function requeueFailed(int $eventId): int
+    {
+        $stmt = Database::query(
+            "UPDATE photos SET index_status = 'pending', index_attempts = 0, error_message = NULL, processing_started_at = NULL
+             WHERE event_id = ? AND index_status = 'failed'",
+            [$eventId]
+        );
+        return $stmt->rowCount();
+    }
+
     /** Foto yang tersangkut processing lebih dari 10 menit dikembalikan ke pending. */
     public static function resetStuck(): int
     {
