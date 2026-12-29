@@ -262,7 +262,7 @@ final class FaceService
 - [x] Error: catat `error_message`, `index_attempts++`; kembali `pending` bila < 3 kali, selain itu `failed`.
 - [x] Foto yang tersangkut `processing` > 10 menit dikembalikan ke `pending` (kolom `processing_started_at`, migrasi 003).
 - [x] Bila tidak ada `pending` tersisa → event `active`.
-- [ ] Pasang cron di cPanel (perintah ada di `RULES.md` bagian 7).
+- [x] Pasang cron di cPanel (perintah ada di `RULES.md` bagian 7).
 
 ### 2.7 Halaman progres (±2 jam)
 - [ ] `/admin/events/{id}` menampilkan jumlah `pending / processing / done / failed` + persentase.
