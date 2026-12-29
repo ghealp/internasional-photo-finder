@@ -252,8 +252,8 @@ final class FaceService
 }
 ```
 
-- [ ] Simpan setiap wajah ke tabel `faces`; `photos.faces_count` diperbarui.
-- [ ] Foto tanpa wajah tetap `done` dengan `faces_count = 0` (tetap bisa dijual bila perlu; keputusan produk).
+- [x] Simpan setiap wajah ke tabel `faces`; `photos.faces_count` diperbarui.
+- [x] Foto tanpa wajah tetap `done` dengan `faces_count = 0` (tetap bisa dijual bila perlu; keputusan produk).
 
 ### 2.6 Worker cron (±4–5 jam)
 - [ ] `cron/worker.php` dengan **file lock**, batas waktu ±50 detik, memori 512M (lihat `RULES.md` bagian 7).
