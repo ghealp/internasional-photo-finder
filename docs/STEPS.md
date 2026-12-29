@@ -87,11 +87,11 @@ RewriteRule ^ index.php [L]
 ```
 
 ### 1.3 Inti aplikasi (±3–4 jam)
-- [ ] `Core/Env`, `Core/Logger` (file log harian), `Core/Database` (PDO singleton, mode exception, prepared statements, `utf8mb4`).
-- [ ] `Core/Router` sederhana: daftar `GET/POST` + pola `{param}`; 404 dan 405 ramah.
-- [ ] `Core/View`: `View::render('public/home', $data, 'layout')` + helper `e()`.
-- [ ] `Core/Csrf`: buat token, sisipkan di form, validasi di setiap POST.
-- [ ] Helper: `redirect()`, `json()`, `flash()`, `url()`.
+- [x] `Core/Env`, `Core/Logger` (file log harian), `Core/Database` (PDO singleton, mode exception, prepared statements, `utf8mb4`).
+- [x] `Core/Router` sederhana: daftar `GET/POST` + pola `{param}`; 404 dan 405 ramah.
+- [x] `Core/View`: `View::render('public/home', $data, 'layout')` + helper `e()`.
+- [x] `Core/Csrf`: buat token, sisipkan di form, validasi di setiap POST.
+- [x] Helper: `redirect()`, `json()`, `flash()`, `url()`.
 
 ### 1.4 Database (±1–2 jam)
 - [ ] Buat database di staging, jalankan `database/schema.sql` dari `PROJECT.md` bagian 8.
