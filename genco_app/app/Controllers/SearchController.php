@@ -180,7 +180,7 @@ final class SearchController
         ], 'layout');
     }
 
-    /** Baca file selfie dari upload dan validasi ukuran serta tipe (finfo). Null bila tidak valid (flash sudah diisi). */
+    /** Baca file selfie dari upload dan validasi ukuran serta tipe (finfo, atau getimagesize bila finfo tidak ada). Null bila tidak valid (flash sudah diisi). */
     private function readSelfie(): ?string
     {
         $file = $_FILES['selfie'] ?? null;
@@ -202,7 +202,12 @@ final class SearchController
             return null;
         }
 
-        $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($tmp);
+        if (class_exists(\finfo::class)) {
+            $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($tmp);
+        } else {
+            $imageInfo = @getimagesize($tmp);
+            $mime = is_array($imageInfo) ? (string) ($imageInfo['mime'] ?? '') : '';
+        }
         if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
             flash('error', 'Format selfie harus JPEG, PNG, atau WebP.');
             @unlink($tmp);
