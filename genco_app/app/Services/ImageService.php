@@ -41,6 +41,22 @@ final class ImageService
     }
 
     /**
+     * Siapkan selfie untuk dicari (STEPS.md 3.3): muat ulang gambar, buang metadata,
+     * perkecil ke sisi panjang maks 1024 px sebagai JPEG. Hasil hanya di memori, tidak ditulis ke disk.
+     */
+    public function prepareSelfie(string $bytes): string
+    {
+        if (extension_loaded('imagick')) {
+            return $this->imagickResize($bytes, 1024, 85);
+        }
+        $out = $this->gdResize($bytes, 1024, 85);
+        if ($out === '') {
+            throw new \RuntimeException('Gambar tidak bisa dibaca.');
+        }
+        return $out;
+    }
+
+    /**
      * Buat thumbnail ber-watermark: sisi panjang maks 800 px, JPEG kualitas 70, simpan ke $outPath.
      * Watermark dari settings.watermark_text, atau gambar public_html/assets/watermark.png bila ada.
      */

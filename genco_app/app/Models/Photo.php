@@ -110,6 +110,34 @@ final class Photo
         return $counts;
     }
 
+    /**
+     * Ambil foto selesai diindeks (punya thumbnail) berdasarkan daftar ID untuk satu event.
+     * Dipakai galeri hasil pencarian (STEPS.md 3.5).
+     *
+     * @param list<int> $ids
+     * @return array<int,array{id:int, thumb_path:string}> id foto => data
+     */
+    public static function doneByIds(int $eventId, array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $v): bool => $v > 0)));
+        if ($ids === []) {
+            return [];
+        }
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $rows = Database::query(
+            "SELECT id, thumb_path FROM photos
+             WHERE event_id = ? AND index_status = 'done' AND thumb_path IS NOT NULL AND thumb_path <> ''
+               AND id IN ({$placeholders})",
+            array_merge([$eventId], $ids)
+        )->fetchAll();
+
+        $out = [];
+        foreach ($rows as $row) {
+            $out[(int) $row['id']] = ['id' => (int) $row['id'], 'thumb_path' => (string) $row['thumb_path']];
+        }
+        return $out;
+    }
+
     /** Kembalikan foto failed ke pending dengan jatah percobaan baru (tombol coba ulang, STEPS.md 2.7). */
     public static function requeueFailed(int $eventId): int
     {

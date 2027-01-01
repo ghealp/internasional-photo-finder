@@ -270,8 +270,8 @@ final class FaceService
 - [x] Tombol "Coba ulang yang gagal".
 
 ### 2.8 Uji (±2 jam)
-- [ ] Uji 50 foto → 1.000 foto. Catat waktu per foto dan jumlah gagal.
-- [ ] Periksa di AWS console: collection berisi wajah; periksa biaya awal.
+- [x] Uji 50 foto → 1.000 foto. Catat waktu per foto dan jumlah gagal. (Diuji 50 foto lalu 500 foto atas permintaan Mitra; lihat `docs/LAPORAN-UJI-2.8.md`.)
+- [x] Periksa di AWS console: collection berisi wajah; periksa biaya awal. (Cek lewat AWS CloudShell: `describe-collection` dan Cost Explorer.)
 
 **Selesai (DoD Minggu 2):** satu event nyata (≥1.000 foto) terindeks penuh tanpa intervensi manual; thumbnail ber-watermark muncul; progres terlihat di admin; tidak ada error beruntun di log.
 

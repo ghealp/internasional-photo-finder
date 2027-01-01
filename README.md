@@ -64,10 +64,13 @@ internasional/
 
 ## Deploy ke cPanel
 
+Panduan lengkap ada di `docs/DEPLOY.md`. Ringkasnya:
+
 1. Unggah isi `genco_app/` ke `/home/USER/genco_app/` (di luar `public_html`) dan isi `public_html/` ke document root subdomain.
 2. Jalankan `composer install --no-dev --optimize-autoloader` di lokal atau terminal cPanel, lalu unggah `vendor/` bila perlu.
-3. Isi `.env` dengan nilai staging atau production.
+3. Isi `.env` dengan nilai staging atau production (lihat `docs/DEPLOY.md` bagian 6).
 4. Pastikan `storage/` dan `public_html/thumbs/` bisa ditulis.
+5. Jalankan `database/schema.sql`, `database/migrations/002_design_fields.sql`, lalu `database/seed_admin.php`.
 
 ## Aturan penting
 

@@ -9,6 +9,8 @@ declare(strict_types=1);
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\EventController;
+use App\Controllers\PublicController;
+use App\Controllers\SearchController;
 use App\Core\Csrf;
 use App\Core\Router;
 
@@ -23,6 +25,16 @@ $isWebhook = preg_match('#/webhook/midtrans$#', rtrim($requestPath, '/')) === 1;
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !$isWebhook) {
     Csrf::requireValid();
 }
+
+// Publik (Fase 3)
+$router->get('/', [PublicController::class, 'home']);
+$router->get('/event', [PublicController::class, 'events']);
+$router->get('/e/{slug}', [PublicController::class, 'event']);
+$router->post('/e/{slug}/search', [SearchController::class, 'search']);
+$router->get('/r/{token}', [SearchController::class, 'result']);
+$router->get('/privasi', [PublicController::class, 'privacy']);
+$router->get('/syarat', [PublicController::class, 'terms']);
+$router->get('/terms', [PublicController::class, 'terms']);
 
 // Admin
 $router->get('/admin/login', [AuthController::class, 'showLogin']);

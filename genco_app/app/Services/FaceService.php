@@ -81,6 +81,48 @@ final class FaceService
     }
 
     /**
+     * Cari foto yang cocok dengan satu selfie (STEPS.md 3.4).
+     * Satu foto dengan banyak wajah cocok tetap dihitung satu foto (similarity tertinggi).
+     *
+     * @return array<int,float> photo_id => similarity tertinggi, urut dari paling cocok
+     */
+    public function searchBySelfie(string $collectionId, string $selfieBytes): array
+    {
+        $threshold = Env::float('FACE_MATCH_THRESHOLD', 90.0);
+        $maxFaces = max(1, Env::int('FACE_SEARCH_MAX', 500));
+
+        try {
+            $res = $this->callWithRetry(function () use ($collectionId, $selfieBytes, $threshold, $maxFaces): array {
+                return $this->rek->searchFacesByImage([
+                    'CollectionId' => $collectionId,
+                    'Image' => ['Bytes' => $selfieBytes],
+                    'FaceMatchThreshold' => $threshold,
+                    'MaxFaces' => $maxFaces,
+                    'QualityFilter' => 'AUTO',
+                ])->toArray();
+            });
+        } catch (RekognitionException $e) {
+            $code = (string) $e->getAwsErrorCode();
+            if ($code === 'InvalidParameterException') {
+                throw new NoFaceInSelfieException('Wajah tidak terdeteksi pada selfie.');
+            }
+            throw $e;
+        }
+
+        $photos = [];
+        foreach ($res['FaceMatches'] ?? [] as $match) {
+            $external = (string) ($match['Face']['ExternalImageId'] ?? '');
+            if (preg_match('/^photo-(\d+)$/', $external, $m) === 1) {
+                $photoId = (int) $m[1];
+                $similarity = (float) ($match['Similarity'] ?? 0.0);
+                $photos[$photoId] = max($photos[$photoId] ?? 0.0, $similarity);
+            }
+        }
+        arsort($photos);
+        return $photos;
+    }
+
+    /**
      * Ulangi panggilan saat Rekognition membatasi laju (throttling), jeda bertahap 1/2/4 detik.
      * Error lain langsung dilempar ke pemanggil.
      *

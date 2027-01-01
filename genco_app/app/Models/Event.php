@@ -33,6 +33,43 @@ final class Event
         return $row === false ? null : $row;
     }
 
+    /** @return array<string,mixed>|null event aktif berdasarkan slug (halaman publik). */
+    public static function findActiveBySlug(string $slug): ?array
+    {
+        $row = Database::query(
+            "SELECT id, university_name, name, slug, event_date, venue, cover_image,
+                    price_single, price_all, status
+             FROM events WHERE slug = ? AND status = 'active' LIMIT 1",
+            [$slug]
+        )->fetch();
+
+        return $row === false ? null : $row;
+    }
+
+    /**
+     * Event aktif untuk beranda dan daftar event (STEPS.md 3.1).
+     * Filter $q mencocokkan nama universitas atau nama event.
+     *
+     * @return list<array<string,mixed>>
+     */
+    public static function activeList(string $q = ''): array
+    {
+        $sql = "SELECT e.id, e.university_name, e.name, e.slug, e.event_date, e.venue, e.cover_image,
+                       e.price_single, e.price_all,
+                       (SELECT COUNT(*) FROM photos p WHERE p.event_id = e.id AND p.index_status = 'done') AS photo_count
+                FROM events e
+                WHERE e.status = 'active'";
+        $params = [];
+        if ($q !== '') {
+            $sql .= ' AND (e.university_name LIKE ? OR e.name LIKE ?)';
+            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
+            $params[] = $like;
+            $params[] = $like;
+        }
+        $sql .= ' ORDER BY e.event_date DESC, e.id DESC';
+        return Database::query($sql, $params)->fetchAll();
+    }
+
     /** Apakah slug sudah dipakai event lain. */
     public static function slugExists(string $slug, ?int $exceptId = null): bool
     {

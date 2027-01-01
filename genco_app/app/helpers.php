@@ -24,6 +24,26 @@ function url(string $path = ''): string
     return ($base === '' ? '' : $base) . '/' . $path;
 }
 
+/** Format angka rupiah, mis. 25000 -> Rp25.000. */
+function rupiah(int $amount): string
+{
+    return 'Rp' . number_format($amount, 0, ',', '.');
+}
+
+/** Format tanggal Y-m-d menjadi "29 Desember 2026". String kosong bila tanggal tidak valid. */
+function tanggal_id(?string $date): string
+{
+    if ($date === null || $date === '') {
+        return '';
+    }
+    $ts = strtotime($date);
+    if ($ts === false) {
+        return '';
+    }
+    $bulan = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    return date('j', $ts) . ' ' . $bulan[(int) date('n', $ts)] . ' ' . date('Y', $ts);
+}
+
 /** Redirect lalu berhenti. */
 function redirect(string $to, int $status = 302): never
 {
