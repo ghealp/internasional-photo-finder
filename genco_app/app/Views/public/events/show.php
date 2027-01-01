@@ -9,6 +9,9 @@
 use App\Core\Csrf;
 
 $event = $data['event'];
+$consentText = (string) ($data['consentText'] ?? '');
+$consentVersion = (string) ($data['consentVersion'] ?? '1.0');
+$privacyUrl = (string) ($data['privacyUrl'] ?? '/privasi');
 $evDate = tanggal_id($event['event_date'] === null ? null : (string) $event['event_date']);
 $slug = (string) $event['slug'];
 ?>
