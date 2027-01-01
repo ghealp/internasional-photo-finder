@@ -349,18 +349,18 @@ public function searchBySelfie(string $collectionId, string $selfieBytes): array
 ## FASE 4 — Pembayaran, add-on, dan download (Minggu 4)
 
 ### 4.1 Katalog add-on di admin (±3–4 jam)
-- [ ] `/admin/products`: tambah/ubah/nonaktifkan produk (nama, deskripsi, harga, **berat gram**, panjang/lebar/tinggi cm).
-- [ ] Per event: aktif/nonaktif add-on dan `price_override` (tabel `event_products`).
-- [ ] Validasi: berat ≥ 1, ukuran ≥ 1, harga ≥ 0.
+- [x] `/admin/products`: tambah/ubah/nonaktifkan produk (nama, deskripsi, harga, **berat gram**, panjang/lebar/tinggi cm).
+- [x] Per event: aktif/nonaktif add-on dan `price_override` (tabel `event_products`).
+- [x] Validasi: berat ≥ 1, ukuran ≥ 1, harga ≥ 0.
 
 ### 4.2 PricingService (±2 jam)
-- [ ] Hitung: total foto (per foto atau paket semua), total add-on (harga event atau default), subtotal; **semua dari database**.
-- [ ] Uji unit sederhana (skrip CLI) untuk kombinasi: 1 foto, 5 foto, semua foto, dengan/ tanpa add-on.
+- [x] Hitung: total foto (per foto atau paket semua), total add-on (harga event atau default), subtotal; **semua dari database**.
+- [x] Uji unit sederhana (skrip CLI) untuk kombinasi: 1 foto, 5 foto, semua foto, dengan/ tanpa add-on.
 
 ### 4.3 Halaman checkout (±3–4 jam)
-- [ ] `/checkout/{token}`: pilih foto (atau paket semua), pilih add-on (jumlah), data pembeli (nama, email, telepon), ringkasan harga.
+- [x] `/checkout/{token}`: pilih foto (atau paket semua), pilih add-on (jumlah), data pembeli (nama, email, telepon), ringkasan harga.
 - [ ] Tampilkan bagian alamat hanya jika ada add-on fisik (diisi di Fase 5).
-- [ ] JavaScript hanya untuk tampilan; total final dihitung server.
+- [x] JavaScript hanya untuk tampilan; total final dihitung server.
 
 ### 4.4 Buat pesanan + Snap token (±4–5 jam)
 
@@ -393,7 +393,7 @@ $snapToken = \Midtrans\Snap::getSnapToken([
 // simpan ke orders.snap_token, lalu redirect ke /pay/{order_code}
 ```
 
-- [ ] Format `order_code`: `GPF-` + `ymd` + `-` + 8 karakter acak huruf besar.
+- [x] Format `order_code`: `GPF-` + `ymd` + `-` + 8 karakter acak huruf besar.
 - [ ] Nama item Midtrans dipotong ≤ 50 karakter; jumlah `harga × qty` harus cocok dengan `gross_amount`.
 
 ### 4.5 Halaman bayar (±2 jam)
