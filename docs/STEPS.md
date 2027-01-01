@@ -281,16 +281,16 @@ final class FaceService
 
 ### 3.1 Beranda dan halaman event (±3–4 jam, + ±8–12 jam untuk beranda sesuai `DESIGN.md` bagian 5)
 - [ ] `/` memakai peta section di `DESIGN.md` bagian 5 (hero, klien, kenapa Internasional, event terbaru, produk & add-on, galeri, CTA newsletter).
-- [ ] Daftar event menampilkan event berstatus `active` (nama universitas, event, tanggal, lokasi, harga mulai).
-- [ ] `/e/{slug}`: penjelasan singkat, **checkbox consent** (wajib), input kamera/file selfie, petunjuk "satu wajah, pencahayaan cukup".
+- [x] Daftar event menampilkan event berstatus `active` (nama universitas, event, tanggal, lokasi, harga mulai).
+- [x] `/e/{slug}`: penjelasan singkat, **checkbox consent** (wajib), input kamera/file selfie, petunjuk "satu wajah, pencahayaan cukup".
 
 ### 3.2 Consent (±1–2 jam)
-- [ ] Saat submit, simpan ke `consents` (versi teks, `hash('sha256', IP + APP_KEY)`), tolak bila tidak dicentang.
+- [x] Saat submit, simpan ke `consents` (versi teks, `hash('sha256', IP + APP_KEY)`), tolak bila tidak dicentang.
 
 ### 3.3 Upload selfie aman (±2–3 jam)
-- [ ] Validasi ukuran ≤ 5 MB, tipe via `finfo`, muat ulang gambar (membuang metadata), perkecil ±1024 px.
-- [ ] **Jangan menyimpan** selfie. Hanya variabel di memori.
-- [ ] Rate limit pencarian per IP (`SEARCH_RATE_LIMIT`/10 menit) + batas harian per event.
+- [x] Validasi ukuran ≤ 5 MB, tipe via `finfo`, muat ulang gambar (membuang metadata), perkecil ±1024 px.
+- [x] **Jangan menyimpan** selfie. Hanya variabel di memori.
+- [x] Rate limit pencarian per IP (`SEARCH_RATE_LIMIT`/10 menit) + batas harian per event.
 
 ### 3.4 FaceService — pencarian (±3 jam)
 
@@ -325,17 +325,17 @@ public function searchBySelfie(string $collectionId, string $selfieBytes): array
 }
 ```
 
-- [ ] Satu foto dengan banyak wajah cocok tetap dihitung **satu foto** (de-duplikasi via array di atas).
+- [x] Satu foto dengan banyak wajah cocok tetap dihitung **satu foto** (de-duplikasi via array di atas).
 - [ ] Penanganan error: tidak ada wajah → pesan "Wajah tidak terdeteksi, coba foto lain"; throttling → coba ulang bertahap; error lain → pesan umum + log.
 
 ### 3.5 Sesi pencarian dan galeri (±3–4 jam)
-- [ ] Simpan hasil di `search_sessions` (`matched_json`, `expires_at = now + SEARCH_SESSION_HOURS`), token acak 64 hex.
-- [ ] `/r/{token}`: grid thumbnail ber-watermark, jumlah foto ditemukan, tombol "Pilih" per foto dan "Beli semua foto saya".
-- [ ] Token kedaluwarsa → pesan "Sesi berakhir, silakan cari lagi".
-- [ ] Hasil kosong → pesan dan saran (selfie lebih jelas, coba lagi).
+- [x] Simpan hasil di `search_sessions` (`matched_json`, `expires_at = now + SEARCH_SESSION_HOURS`), token acak 64 hex.
+- [x] `/r/{token}`: grid thumbnail ber-watermark, jumlah foto ditemukan, tombol "Pilih" per foto dan "Beli semua foto saya".
+- [x] Token kedaluwarsa → pesan "Sesi berakhir, silakan cari lagi".
+- [x] Hasil kosong → pesan dan saran (selfie lebih jelas, coba lagi).
 
 ### 3.6 Halaman privasi dan syarat (±1 jam)
-- [ ] `/privasi` dan `/syarat` mengambil teks dari `settings` (dapat diubah admin).
+- [x] `/privasi` dan `/syarat` mengambil teks dari `settings` (dapat diubah admin).
 
 ### 3.7 Uji akurasi (±2–3 jam)
 - [ ] 10 sukarelawan dari foto nyata: catat foto yang benar muncul, salah muncul (false match), terlewat.
