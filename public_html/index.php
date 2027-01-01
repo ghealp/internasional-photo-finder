@@ -9,6 +9,8 @@ declare(strict_types=1);
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\EventController;
+use App\Controllers\Admin\ProductController;
+use App\Controllers\CheckoutController;
 use App\Controllers\PublicController;
 use App\Controllers\SearchController;
 use App\Core\Csrf;
@@ -36,6 +38,12 @@ $router->get('/privasi', [PublicController::class, 'privacy']);
 $router->get('/syarat', [PublicController::class, 'terms']);
 $router->get('/terms', [PublicController::class, 'terms']);
 
+// Checkout dan pembayaran (Fase 4)
+$router->get('/checkout/{token}', [CheckoutController::class, 'show']);
+$router->post('/checkout/{token}', [CheckoutController::class, 'submit']);
+$router->get('/pay/{order_code}', [CheckoutController::class, 'pay']);
+$router->get('/order/{order_code}', [CheckoutController::class, 'status']);
+
 // Admin
 $router->get('/admin/login', [AuthController::class, 'showLogin']);
 $router->post('/admin/login', [AuthController::class, 'login']);
@@ -51,5 +59,14 @@ $router->post('/admin/events/{id}', [EventController::class, 'update']);
 $router->post('/admin/events/{id}/sync', [EventController::class, 'sync']);
 $router->get('/admin/events/{id}/progress', [EventController::class, 'progress']);
 $router->post('/admin/events/{id}/retry-failed', [EventController::class, 'retryFailed']);
+$router->get('/admin/events/{id}/products', [EventController::class, 'products']);
+$router->post('/admin/events/{id}/products', [EventController::class, 'saveProducts']);
+
+// Admin: katalog add-on (Fase 4.1)
+$router->get('/admin/products', [ProductController::class, 'index']);
+$router->get('/admin/products/new', [ProductController::class, 'create']);
+$router->post('/admin/products', [ProductController::class, 'store']);
+$router->get('/admin/products/{id}', [ProductController::class, 'edit']);
+$router->post('/admin/products/{id}', [ProductController::class, 'update']);
 
 $router->dispatch();

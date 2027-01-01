@@ -52,6 +52,7 @@ $statusLabels = [
                             <td><span class="badge text-bg-<?= e($color) ?>"><?= e($label) ?></span></td>
                             <td class="text-end text-nowrap">
                                 <a class="btn btn-sm btn-outline-primary" href="<?= e(url('/admin/events/' . (int) $event['id'])) ?>">Ubah</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="<?= e(url('/admin/events/' . (int) $event['id'] . '/products')) ?>">Add-on</a>
                                 <form method="post" action="<?= e(url('/admin/events/' . (int) $event['id'] . '/sync')) ?>" class="d-inline">
                                     <?= \App\Core\Csrf::field() ?>
                                     <button type="submit" class="btn btn-sm btn-outline-success"

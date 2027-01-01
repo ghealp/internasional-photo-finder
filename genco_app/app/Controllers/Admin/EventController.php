@@ -7,6 +7,7 @@ use App\Core\Auth;
 use App\Core\View;
 use App\Models\Event;
 use App\Models\Photo;
+use App\Models\Product;
 
 /** CRUD event di admin (STEPS.md 2.1). */
 final class EventController
@@ -156,6 +157,70 @@ final class EventController
             flash('success', 'Tidak ada foto gagal untuk dicoba ulang.');
         }
         redirect('/admin/events/' . $eventId);
+    }
+
+    /** Halaman pengaturan add-on per event (STEPS.md 4.1). */
+    public function products(string $id): void
+    {
+        Auth::requireAdmin();
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            flash('error', 'Event tidak ditemukan.');
+            redirect('/admin/events');
+        }
+
+        View::render('admin/events/products', [
+            'title' => 'Add-on Event',
+            'active' => 'events',
+            'admin' => Auth::user(),
+            'event' => $event,
+            'products' => Product::forEventAdmin((int) $event['id']),
+        ], 'admin/layout');
+    }
+
+    /** Simpan add-on aktif dan harga khusus per event (STEPS.md 4.1). */
+    public function saveProducts(string $id): void
+    {
+        Auth::requireAdmin();
+        $event = ctype_digit($id) ? Event::find((int) $id) : null;
+        if ($event === null) {
+            flash('error', 'Event tidak ditemukan.');
+            redirect('/admin/events');
+        }
+        $eventId = (int) $event['id'];
+
+        $activePosted = is_array($_POST['active'] ?? null) ? $_POST['active'] : [];
+        $overridePosted = is_array($_POST['price_override'] ?? null) ? $_POST['price_override'] : [];
+        $errors = [];
+        $settings = [];
+
+        foreach (Product::forEventAdmin($eventId) as $product) {
+            $productId = (int) $product['id'];
+            $overrideRaw = trim((string) ($overridePosted[$productId] ?? ''));
+            $override = null;
+            if ($overrideRaw !== '') {
+                if (preg_match('/^\d{1,10}$/', $overrideRaw) !== 1) {
+                    $errors[] = 'Harga khusus ' . (string) $product['name'] . ' harus bilangan bulat 0 atau lebih.';
+                } else {
+                    $override = (int) $overrideRaw;
+                }
+            }
+            $settings[$productId] = [
+                'active' => (string) ($activePosted[$productId] ?? '0') === '1',
+                'price_override' => $override,
+            ];
+        }
+
+        if ($errors !== []) {
+            foreach ($errors as $error) {
+                flash('error', $error);
+            }
+            redirect('/admin/events/' . $eventId . '/products');
+        }
+
+        Product::saveEventSettings($eventId, $settings);
+        flash('success', 'Pengaturan add-on event berhasil disimpan.');
+        redirect('/admin/events/' . $eventId . '/products');
     }
 
     /** @param array<string,mixed>|null $event @param array<string,string> $input @param list<string> $errors */

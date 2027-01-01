@@ -71,7 +71,7 @@ $backUrl = url('/e/' . rawurlencode((string) $event['slug']));
                 </div>
                 <div class="gallery-bar-actions">
                     <button type="button" class="btn-outline" data-select-all>Pilih Semua</button>
-                    <a class="btn-main" href="<?= e(url('/checkout/' . $token)) ?>" data-checkout-link>Lanjut</a>
+                    <a class="btn-main" href="<?= e(url('/checkout/' . $token)) ?>" data-checkout-link data-checkout-base="<?= e(url('/checkout/' . $token)) ?>">Lanjut</a>
                 </div>
             </div>
 
@@ -102,6 +102,13 @@ $backUrl = url('/e/' . rawurlencode((string) $event['slug']));
                 }
                 countEl.textContent = String(selected.length);
                 totalEl.textContent = rupiah(total);
+                var base = checkoutLink.getAttribute('data-checkout-base') || checkoutLink.getAttribute('href');
+                if (selected.length > 0) {
+                  var ids = selected.map(function (b) { return b.getAttribute('data-photo-id'); }).join(',');
+                  checkoutLink.setAttribute('href', base + '?p=' + encodeURIComponent(ids));
+                } else {
+                  checkoutLink.setAttribute('href', base);
+                }
                 checkoutLink.classList.toggle('is-disabled', selected.length === 0);
                 if (selected.length === 0) {
                   checkoutLink.setAttribute('aria-disabled', 'true');

@@ -44,6 +44,7 @@ $title = (string) ($data['title'] ?? 'Admin');
                 <div class="d-flex align-items-center gap-3">
                     <a class="nav-link d-none d-md-inline<?= ($data['active'] ?? '') === 'dashboard' || !isset($data['active']) ? ' active' : '' ?>" href="<?= e(url('/admin')) ?>">Dashboard</a>
                     <a class="nav-link d-none d-md-inline<?= ($data['active'] ?? '') === 'events' ? ' active' : '' ?>" href="<?= e(url('/admin/events')) ?>">Event</a>
+                    <a class="nav-link d-none d-md-inline<?= ($data['active'] ?? '') === 'products' ? ' active' : '' ?>" href="<?= e(url('/admin/products')) ?>">Add-on</a>
                     <span class="text-muted d-none d-lg-inline"><?= e((string) ($data['admin']['name'] ?? '')) ?></span>
                     <form method="post" action="<?= e(url('/admin/logout')) ?>" class="m-0">
                         <?= \App\Core\Csrf::field() ?>
