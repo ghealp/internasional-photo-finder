@@ -401,6 +401,7 @@ $snapToken = \Midtrans\Snap::getSnapToken([
 - [ ] Setelah Snap selesai, arahkan ke `/order/{order_code}?t=...` yang menampilkan status dari **database** (bukan dari callback).
 
 ### 4.6 Webhook Midtrans (±4–5 jam)
+> Ditunda bersama uji Snap sampai kunci sandbox Midtrans tersedia dan semua antarmuka selesai (permintaan Mitra).
 - [ ] Route `POST /webhook/midtrans` (kecualikan dari CSRF).
 - [ ] Langkah: baca JSON → verifikasi `signature_key` (lihat `RULES.md` 5.4) → cari order dari `order_id` → cek `gross_amount` → simpan ke `payments` → ubah status.
 - [ ] Pemetaan status:
@@ -428,8 +429,8 @@ if ($stmt->rowCount() === 1) {
 - [ ] Daftarkan URL `https://domain/webhook/midtrans` di dashboard Midtrans (sandbox untuk staging).
 
 ### 4.7 Download token dan streaming (±3–4 jam)
-- [ ] Saat `paid`: untuk setiap baris `order_photos` buat `download_tokens` (`bin2hex(random_bytes(32))`, masa berlaku `DOWNLOAD_TOKEN_DAYS`, kuota `DOWNLOAD_MAX_PER_ITEM`).
-- [ ] `/download/{token}`: validasi dengan satu `UPDATE` atomik lalu stream:
+- [x] Saat `paid`: untuk setiap baris `order_photos` buat `download_tokens` (`bin2hex(random_bytes(32))`, masa berlaku `DOWNLOAD_TOKEN_DAYS`, kuota `DOWNLOAD_MAX_PER_ITEM`).
+- [x] `/download/{token}`: validasi dengan satu `UPDATE` atomik lalu stream:
 
 ```php
 $stmt = $pdo->prepare(
@@ -449,14 +450,14 @@ while (!$stream->eof()) {
 }
 ```
 
-- [ ] Pastikan tidak ada URL Drive di HTML/JS.
+- [x] Pastikan tidak ada URL Drive di HTML/JS.
 
 ### 4.8 Email transaksional (±2–3 jam)
-- [ ] `MailService` (PHPMailer, SMTP cPanel): email ke pembeli (konfirmasi + link `/order/...`) dan ke Mitra (pesanan baru).
-- [ ] Gagal kirim → log, tidak membatalkan pesanan.
+- [ ] `MailService` (PHPMailer, SMTP cPanel): email ke pembeli (konfirmasi + link `/order/...`) dan ke Mitra (pesanan baru). (Kode dan template selesai; pengiriman nyata belum diuji karena SMTP staging belum diisi dan webhook Midtrans ditunda.)
+- [x] Gagal kirim → log, tidak membatalkan pesanan.
 
 ### 4.9 Halaman status pesanan (±1–2 jam)
-- [ ] `/order/{order_code}?t=...`: status bayar, rincian, daftar foto + tombol download (bila `paid`), info pengiriman bila ada.
+- [x] `/order/{order_code}?t=...`: status bayar, rincian, daftar foto + tombol download (bila `paid`), info pengiriman bila ada.
 
 ### 4.10 Uji sandbox (±2–3 jam)
 - [ ] Skenario `settlement`, `pending`, `expire`, `deny`, `cancel`.
