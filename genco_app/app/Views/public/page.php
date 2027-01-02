@@ -1,6 +1,6 @@
 <?php
 /**
- * Halaman teks statis dari settings: privasi, syarat (STEPS.md 3.6).
+ * Halaman teks statis dari settings: privasi, syarat, refund (STEPS.md 3.6).
  * @var string $heading
  * @var string $text teks polos; paragraf dipisah baris kosong
  */
@@ -27,10 +27,18 @@ $paragraphs = preg_split('/\R{2,}/', trim($text)) ?: [];
                 if ($para === '') {
                     continue;
                 }
-                $isHeading = $i > 0 && !str_contains($para, "\n") && mb_strlen($para) <= 70 && !str_ends_with($para, '.');
+                // Baris pertama pendek tanpa titik akhir dianggap judul bagian.
+                $lines = preg_split('/\R/', $para, 2) ?: [];
+                $first = trim((string) ($lines[0] ?? ''));
+                $rest = trim((string) ($lines[1] ?? ''));
+                $isHeading = $i > 0 && $first !== '' && mb_strlen($first) <= 70
+                    && !str_ends_with($first, '.') && !str_ends_with($first, ',');
                 ?>
                 <?php if ($isHeading): ?>
-                    <h3><?= e($para) ?></h3>
+                    <h3><?= e($first) ?></h3>
+                    <?php if ($rest !== ''): ?>
+                        <p><?= nl2br(e($rest)) ?></p>
+                    <?php endif; ?>
                 <?php else: ?>
                     <p><?= nl2br(e($para)) ?></p>
                 <?php endif; ?>
