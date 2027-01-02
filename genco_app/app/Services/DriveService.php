@@ -20,6 +20,18 @@ final class DriveService
 
     private Drive $drive;
 
+    /**
+     * Path file kredensial: dari .env GOOGLE_SA_FILE, atau default credentials/google-service-account.json.
+     */
+    public static function credentialFile(): string
+    {
+        $fromEnv = trim(\App\Core\Env::string('GOOGLE_SA_FILE'));
+        if ($fromEnv !== '') {
+            return $fromEnv;
+        }
+        return dirname(__DIR__, 2) . '/credentials/google-service-account.json';
+    }
+
     public function __construct(string $serviceAccountFile)
     {
         if (!is_file($serviceAccountFile) || !is_readable($serviceAccountFile)) {

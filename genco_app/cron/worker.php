@@ -8,7 +8,6 @@ declare(strict_types=1);
  * Pakai file lock agar dua worker tidak berjalan bersamaan (RULES.md 7).
  */
 
-use App\Core\Env;
 use App\Core\Logger;
 use App\Models\Event;
 use App\Models\Face;
@@ -32,8 +31,7 @@ $syncService = new PhotoSyncService();
 /** Buat DriveService sekali saat dibutuhkan (kredensial bisa belum ada). */
 $getDrive = static function () use (&$drive): DriveService {
     if ($drive === null) {
-        $saFile = Env::string('GOOGLE_SA_FILE', dirname(__DIR__) . '/credentials/google-service-account.json');
-        $drive = new DriveService($saFile);
+        $drive = new DriveService(DriveService::credentialFile());
     }
     return $drive;
 };

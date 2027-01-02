@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Env;
 use App\Core\Logger;
 use App\Core\View;
 use App\Models\DownloadToken;
@@ -28,7 +27,7 @@ final class DownloadController
 
         // Buka stream dulu sebelum mengirim header agar error Drive bisa ditampilkan rapi.
         try {
-            $drive = new DriveService(Env::string('GOOGLE_SA_FILE'));
+            $drive = new DriveService(DriveService::credentialFile());
             $stream = $drive->stream((string) $row['drive_file_id']);
         } catch (\Throwable $e) {
             Logger::error('Download Header Drive gagal', [
