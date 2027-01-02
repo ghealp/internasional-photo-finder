@@ -511,7 +511,7 @@ while (!$stream->eof()) {
 ## FASE 6 — Uji, keamanan, go-live, serah terima (Minggu 6)
 
 ### 6.0 Halaman statis dan penyelesaian frontend (±6–8 jam)
-- [ ] `/tentang-kami`, `/cara-pemesanan` (alur baru), `/klien-kami`, `/produk`, `/faq` (diperbarui, `DESIGN.md` 8.2), `/kontak`, `/terms`, `/privasi` (+ bagian data wajah), `/refund`.
+- [x] `/tentang-kami`, `/cara-pemesanan` (alur baru), `/klien-kami`, `/produk`, `/faq` (diperbarui, `DESIGN.md` 8.2), `/kontak`, `/terms`, `/privasi` (+ bagian data wajah), `/refund`.
 - [ ] Form newsletter (`POST /newsletter`) + export CSV di admin.
 - [ ] QA desain: checklist `DESIGN.md` bagian 13 (responsif 1920 → 390 px, kontras, gambar, Lighthouse).
 
