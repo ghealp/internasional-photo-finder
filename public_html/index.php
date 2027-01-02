@@ -39,6 +39,13 @@ $router->get('/r/{token}', [SearchController::class, 'result']);
 $router->get('/privasi', [PublicController::class, 'privacy']);
 $router->get('/syarat', [PublicController::class, 'terms']);
 $router->get('/terms', [PublicController::class, 'terms']);
+$router->get('/refund', [PublicController::class, 'refund']);
+$router->get('/tentang-kami', [PublicController::class, 'about']);
+$router->get('/cara-pemesanan', [PublicController::class, 'howTo']);
+$router->get('/klien-kami', [PublicController::class, 'clients']);
+$router->get('/produk', [PublicController::class, 'products']);
+$router->get('/faq', [PublicController::class, 'faq']);
+$router->get('/kontak', [PublicController::class, 'contact']);
 
 // Checkout dan pembayaran (Fase 4)
 $router->get('/checkout/{token}', [CheckoutController::class, 'show']);

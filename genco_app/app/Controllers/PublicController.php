@@ -45,12 +45,79 @@ final class PublicController
         $this->legal('terms');
     }
 
+    /** GET /refund */
+    public function refund(): void
+    {
+        $this->legal('refund');
+    }
+
+    /** GET /tentang-kami */
+    public function about(): void
+    {
+        View::render('public/static/about', [
+            'title' => 'Tentang Kami',
+            'active' => 'tentang',
+        ], 'layout');
+    }
+
+    /** GET /cara-pemesanan */
+    public function howTo(): void
+    {
+        View::render('public/static/howto', [
+            'title' => 'Cara Pemesanan',
+            'active' => 'cara',
+        ], 'layout');
+    }
+
+    /** GET /klien-kami */
+    public function clients(): void
+    {
+        View::render('public/static/clients', [
+            'title' => 'Klien Kami',
+            'active' => 'klien',
+        ], 'layout');
+    }
+
+    /** GET /produk: add-on aktif + tautan kategori toko lama */
+    public function products(): void
+    {
+        $products = array_values(array_filter(
+            \App\Models\Product::all(),
+            static fn (array $p): bool => (int) $p['is_active'] === 1
+        ));
+
+        View::render('public/static/products', [
+            'title' => 'Produk',
+            'active' => 'produk',
+            'products' => $products,
+        ], 'layout');
+    }
+
+    /** GET /faq */
+    public function faq(): void
+    {
+        View::render('public/static/faq', [
+            'title' => 'FAQ',
+            'active' => 'faq',
+        ], 'layout');
+    }
+
+    /** GET /kontak */
+    public function contact(): void
+    {
+        View::render('public/static/contact', [
+            'title' => 'Kontak Kami',
+            'active' => 'kontak',
+        ], 'layout');
+    }
+
     /** Teks halaman dari settings (STEPS.md 3.6). */
     private function legal(string $key): void
     {
         $pages = [
             'privacy' => ['title' => 'Kebijakan Privasi', 'setting' => 'privacy_text'],
             'terms' => ['title' => 'Syarat dan Ketentuan', 'setting' => 'terms_text'],
+            'refund' => ['title' => 'Kebijakan Refund', 'setting' => 'refund_text'],
         ];
         if (!isset($pages[$key])) {
             http_response_code(404);
