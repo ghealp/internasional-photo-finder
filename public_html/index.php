@@ -9,6 +9,7 @@ declare(strict_types=1);
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\EventController;
+use App\Controllers\Admin\OrderController;
 use App\Controllers\Admin\ProductController;
 use App\Controllers\CheckoutController;
 use App\Controllers\DownloadController;
@@ -63,6 +64,12 @@ $router->get('/admin/events/{id}/progress', [EventController::class, 'progress']
 $router->post('/admin/events/{id}/retry-failed', [EventController::class, 'retryFailed']);
 $router->get('/admin/events/{id}/products', [EventController::class, 'products']);
 $router->post('/admin/events/{id}/products', [EventController::class, 'saveProducts']);
+
+// Admin: pesanan (Fase 5.5)
+$router->get('/admin/orders', [OrderController::class, 'index']);
+$router->get('/admin/orders/export.csv', [OrderController::class, 'export']);
+$router->get('/admin/orders/{id}', [OrderController::class, 'show']);
+$router->post('/admin/orders/{id}', [OrderController::class, 'update']);
 
 // Admin: katalog add-on (Fase 4.1)
 $router->get('/admin/products', [ProductController::class, 'index']);

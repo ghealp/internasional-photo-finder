@@ -119,4 +119,145 @@ final class Order
             [$orderId]
         )->fetchAll();
     }
+
+    /**
+     * Daftar pesanan untuk admin dengan filter (STEPS.md 5.5).
+     * Filter: status, fulfillment, event_id, date_from, date_to, q.
+     *
+     * @param array<string,mixed> $filters
+     * @return list<array<string,mixed>>
+     */
+    public static function adminList(array $filters, int $limit = 30, int $offset = 0): array
+    {
+        [$where, $params] = self::buildFilterSql($filters);
+        $sql = 'SELECT o.id, o.order_code, o.event_id, o.buyer_name, o.buyer_email, o.buyer_phone,
+                       o.status, o.fulfillment_status, o.grand_total, o.needs_shipping,
+                       o.created_at, o.paid_at, o.tracking_number,
+                       e.name AS event_name, e.university_name
+                FROM orders o
+                LEFT JOIN events e ON e.id = o.event_id'
+            . ($where !== '' ? ' WHERE ' . $where : '')
+            . ' ORDER BY o.id DESC';
+
+        $stmt = Database::pdo()->prepare($sql . ' LIMIT ? OFFSET ?');
+        $i = 1;
+        foreach ($params as $p) {
+            $stmt->bindValue($i++, $p);
+        }
+        $stmt->bindValue($i++, max(1, $limit), \PDO::PARAM_INT);
+        $stmt->bindValue($i, max(0, $offset), \PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    /** @param array<string,mixed> $filters */
+    public static function adminCount(array $filters): int
+    {
+        [$where, $params] = self::buildFilterSql($filters);
+        $sql = 'SELECT COUNT(*) FROM orders o' . ($where !== '' ? ' WHERE ' . $where : '');
+        return (int) Database::query($sql, $params)->fetchColumn();
+    }
+
+    /** @return array<string,mixed>|null data lengkap satu pesanan untuk admin */
+    public static function adminFind(int $id): ?array
+    {
+        $row = Database::query(
+            'SELECT o.*, e.name AS event_name, e.university_name, e.slug AS event_slug
+             FROM orders o
+             LEFT JOIN events e ON e.id = o.event_id
+             WHERE o.id = ? LIMIT 1',
+            [$id]
+        )->fetch();
+        return $row === false ? null : $row;
+    }
+
+    /** @return list<array<string,mixed>> foto yang dibeli dalam satu pesanan */
+    public static function orderPhotos(int $orderId): array
+    {
+        return Database::query(
+            'SELECT op.photo_id, p.thumb_path, p.file_name
+             FROM order_photos op
+             LEFT JOIN photos p ON p.id = op.photo_id
+             WHERE op.order_id = ?
+             ORDER BY op.photo_id',
+            [$orderId]
+        )->fetchAll();
+    }
+
+    /** @return list<array<string,mixed>> riwayat notifikasi pembayaran */
+    public static function payments(int $orderId): array
+    {
+        return Database::query(
+            'SELECT id, midtrans_transaction_id, payment_type, transaction_status, fraud_status,
+                    gross_amount, signature_valid, created_at
+             FROM payments WHERE order_id = ? ORDER BY id DESC',
+            [$orderId]
+        )->fetchAll();
+    }
+
+    /** Simpan status proses, nomor resi, dan catatan admin. */
+    public static function updateFulfillment(int $id, string $status, ?string $tracking, ?string $note): void
+    {
+        Database::query(
+            'UPDATE orders SET fulfillment_status = ?, tracking_number = ?, admin_note = ? WHERE id = ?',
+            [$status, $tracking, $note, $id]
+        );
+    }
+
+    /**
+     * @param array<string,mixed> $filters
+     * @return array{0:string, 1:list<mixed>}
+     */
+    private static function buildFilterSql(array $filters): array
+    {
+        $where = [];
+        $params = [];
+
+        $status = (string) ($filters['status'] ?? '');
+        if (in_array($status, ['pending_payment', 'paid', 'expired', 'cancelled', 'failed', 'refunded'], true)) {
+            $where[] = 'o.status = ?';
+            $params[] = $status;
+        }
+        $fulfillment = (string) ($filters['fulfillment'] ?? '');
+        if (in_array($fulfillment, ['new', 'processing', 'shipped', 'done', 'cancelled'], true)) {
+            $where[] = 'o.fulfillment_status = ?';
+            $params[] = $fulfillment;
+        }
+        $eventId = (int) ($filters['event_id'] ?? 0);
+        if ($eventId > 0) {
+            $where[] = 'o.event_id = ?';
+            $params[] = $eventId;
+        }
+        $dateFrom = self::validDate((string) ($filters['date_from'] ?? ''));
+        if ($dateFrom !== null) {
+            $where[] = 'o.created_at >= ?';
+            $params[] = $dateFrom . ' 00:00:00';
+        }
+        $dateTo = self::validDate((string) ($filters['date_to'] ?? ''));
+        if ($dateTo !== null) {
+            $next = date('Y-m-d', strtotime($dateTo . ' +1 day'));
+            $where[] = 'o.created_at < ?';
+            $params[] = $next . ' 00:00:00';
+        }
+        $q = trim((string) ($filters['q'] ?? ''));
+        if ($q !== '') {
+            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr($q, 0, 100)) . '%';
+            $where[] = '(o.order_code LIKE ? OR o.buyer_name LIKE ? OR o.buyer_email LIKE ?)';
+            array_push($params, $like, $like, $like);
+        }
+
+        return [implode(' AND ', $where), $params];
+    }
+
+    private static function validDate(string $value): ?string
+    {
+        if ($value === '') {
+            return null;
+        }
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        if ($date === false || $date->format('Y-m-d') !== $value) {
+            return null;
+        }
+        return $value;
+    }
 }
