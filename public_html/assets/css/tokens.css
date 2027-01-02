@@ -1,19 +1,21 @@
 /*
- * tokens.css - Token desain Internasional Photo Finder (DESIGN.md bagian 3).
- * Semua warna, font, radius, dan ukuran diambil dari sini.
+ * tokens.css - Token desain Internasional Photo Finder.
+ * Nilai disamakan dengan tema referensi Shelly (html.merku.love/shelly):
+ * font, warna, ukuran judul, dan tombol. Lihat DESIGN.md bagian 3.
  */
 :root {
-  /* Warna (DESIGN.md 3.2) */
-  --c-primary: #F88000;
-  --c-primary-text: #B85400;
-  --c-amber: #F8A000;
-  --c-yellow: #FDC12A;
-  --c-heading: #384048;
-  --c-text: #494949;
-  --c-link: #135E9E;
-  --c-bg-soft: #F5FCFF;
-  --c-bg-dark: #262626;
-  --c-border: #E3EEF4;
+  /* Warna (diukur dari tema referensi Shelly) */
+  --c-primary: #F37335;          /* oranye aksen: kata di judul, hover tombol */
+  --c-primary-text: #C24E1A;     /* oranye gelap untuk teks kecil (kontras) */
+  --c-amber: #F37335;            /* hover tombol */
+  --c-yellow: #FDC830;           /* kuning dekorasi, ujung gradien */
+  --c-heading: #2B2B2B;          /* judul */
+  --c-text: #575757;             /* teks isi */
+  --c-link: #1260A0;             /* menu dan tautan (hover menu #1260A0) */
+  --c-link-blue: #135E9E;        /* tombol utama */
+  --c-bg-soft: #F2F7FD;          /* latar section lembut dan footer */
+  --c-bg-dark: #2B2B2B;
+  --c-border: #EAE5E5;           /* garis header/footer referensi */
   --c-success: #2FB44A;
   --c-white: #FFFFFF;
   --c-danger-bg: #FDECEC;
@@ -22,53 +24,57 @@
   --c-success-text: #1E6B32;
 
   /* Gradien dan bayangan */
-  --gradient-cta: linear-gradient(90deg, #F88000, #FBB12C);
-  --shadow-card: 0 10px 40px rgba(38, 38, 38, .07);
+  --gradient-cta: linear-gradient(90deg, #FDC830, #F37335);
+  --shadow-card: 0 10px 40px rgba(43, 43, 43, .07);
 
-  /* Font (DESIGN.md 3.3) */
-  --font-main: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* Font: Open Sans untuk teks isi, Poppins untuk judul, menu, tombol */
+  --font-main: "Open Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-  /* Ukuran font responsif: desktop >= 1200 */
-  --fs-h1: 62px;   --lh-h1: 70px;
-  --fs-h2: 38px;   --lh-h2: 46px;
-  --fs-h3: 28px;   --lh-h3: 36px;
-  --fs-h4: 32px;   --lh-h4: 40px;
+  /* Ukuran font responsif: desktop >= 1200 (nilai tema Shelly) */
+  --fs-h1: 65px;   --lh-h1: 81px;
+  --fs-h2: 48.77px; --lh-h2: 59px;
+  --fs-h3: 20px;   --lh-h3: 28px;
+  --fs-h4: 36px;   --lh-h4: 44px;
   --fs-h5: 18px;   --lh-h5: 26px;
-  --fs-body: 16px; --lh-body: 26px;
+  --fs-body: 15px; --lh-body: 26px;
   --fs-small: 13px; --lh-small: 22px;
-  --fs-menu: 15px; --lh-menu: 24px;
-  --fs-btn: 14px;  --lh-btn: 20px;
+  --fs-menu: 20px; --lh-menu: 28px;
+  --fs-btn: 18px;  --lh-btn: 24px;
 
-  /* Bentuk dan jarak (DESIGN.md 3.4) */
+  /* Bentuk dan jarak (tema Shelly: container 1200px, section 140px) */
   --radius-card: 20px;
   --radius-image: 16px;
   --radius-input: 10px;
-  --radius-pill: 999px;
-  --container-max: 1140px;
-  --section-space: 100px;
+  --radius-pill: 30px;
+  --container-max: 1200px;
+  --section-space: 110px;
   --accent-line: 3px;
 }
 
 /* Tablet: 768-991 */
 @media (max-width: 991.98px) {
   :root {
-    --fs-h1: 46px; --lh-h1: 54px;
-    --fs-h2: 32px; --lh-h2: 40px;
-    --fs-h3: 26px; --lh-h3: 34px;
-    --fs-h4: 28px; --lh-h4: 36px;
+    --fs-h1: 54px; --lh-h1: 72px;
+    --fs-h2: 40px; --lh-h2: 50px;
+    --fs-h3: 20px; --lh-h3: 28px;
+    --fs-h4: 30px; --lh-h4: 40px;
+    --fs-menu: 18px; --lh-menu: 26px;
   }
 }
 
 /* Mobile: <768 */
 @media (max-width: 767.98px) {
   :root {
-    --fs-h1: 34px; --lh-h1: 42px;
-    --fs-h2: 28px; --lh-h2: 36px;
-    --fs-h3: 24px; --lh-h3: 32px;
-    --fs-h4: 24px; --lh-h4: 32px;
+    --fs-h1: 30px; --lh-h1: 44px;
+    --fs-h2: 34px; --lh-h2: 46px;
+    --fs-h3: 20px; --lh-h3: 28px;
+    --fs-h4: 26px; --lh-h4: 36px;
     --fs-h5: 17px; --lh-h5: 25px;
-    --fs-body: 15px; --lh-body: 24px;
+    --fs-body: 14px; --lh-body: 24px;
     --fs-small: 13px; --lh-small: 20px;
+    --fs-menu: 16px; --lh-menu: 24px;
+    --fs-btn: 16px;
     --section-space: 60px;
   }
 }

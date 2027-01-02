@@ -282,7 +282,7 @@
 .gallery-select:hover { border-color: var(--c-primary); }
 .gallery-select.is-selected {
   border-color: var(--c-primary);
-  box-shadow: 0 0 0 3px rgba(248, 128, 0, .25);
+  box-shadow: 0 0 0 3px rgba(243, 115, 53, .25);
 }
 .gallery-check {
   position: absolute;
@@ -705,7 +705,7 @@
   color: var(--c-bg-dark);
 }
 .cta-band h4 { color: var(--c-bg-dark); margin-bottom: 4px; }
-.cta-band h4 span { color: var(--c-white); }
+.cta-band h4 span { color: var(--c-bg-dark); }
 .cta-band p { margin: 0; }
 
 /* ---------- Responsif ---------- */
