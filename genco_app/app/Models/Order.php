@@ -90,6 +90,8 @@ final class Order
             'SELECT id, order_code, public_token, event_id, search_session_id,
                     buyer_name, buyer_email, buyer_phone, status,
                     subtotal, addon_total, shipping_cost, grand_total, needs_shipping,
+                    ship_recipient, ship_phone, ship_address, ship_postal, ship_district_id, ship_area_label,
+                    courier_code, courier_service, fulfillment_status, tracking_number,
                     snap_token, paid_at, created_at
              FROM orders WHERE order_code = ? LIMIT 1',
             [$orderCode]

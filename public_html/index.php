@@ -11,6 +11,7 @@ use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\EventController;
 use App\Controllers\Admin\ProductController;
 use App\Controllers\CheckoutController;
+use App\Controllers\DownloadController;
 use App\Controllers\PublicController;
 use App\Controllers\SearchController;
 use App\Core\Csrf;
@@ -43,6 +44,7 @@ $router->get('/checkout/{token}', [CheckoutController::class, 'show']);
 $router->post('/checkout/{token}', [CheckoutController::class, 'submit']);
 $router->get('/pay/{order_code}', [CheckoutController::class, 'pay']);
 $router->get('/order/{order_code}', [CheckoutController::class, 'status']);
+$router->get('/download/{token}', [DownloadController::class, 'download']);
 
 // Admin
 $router->get('/admin/login', [AuthController::class, 'showLogin']);

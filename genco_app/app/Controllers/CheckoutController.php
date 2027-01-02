@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Core\Env;
 use App\Core\Logger;
 use App\Core\View;
+use App\Models\DownloadToken;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\Photo;
@@ -158,7 +159,7 @@ final class CheckoutController
         ], 'layout');
     }
 
-    /** GET /order/{order_code}?t=...: status pesanan dari database (STEPS.md 4.9 versi dasar). */
+    /** GET /order/{order_code}?t=...: status pesanan dari database + link download (STEPS.md 4.9). */
     public function status(string $orderCode): void
     {
         $order = $this->findOrder($orderCode);
@@ -176,14 +177,26 @@ final class CheckoutController
             'failed' => 'Gagal',
             'refunded' => 'Dikembalikan',
         ];
+        $fulfillmentLabels = [
+            'new' => 'Baru',
+            'processing' => 'Diproses',
+            'shipped' => 'Dikirim',
+            'done' => 'Selesai',
+            'cancelled' => 'Dibatalkan',
+        ];
+        $orderId = (int) $order['id'];
+        $isPaid = (string) $order['status'] === 'paid';
 
         View::render('public/order/show', [
             'title' => 'Status Pesanan',
             'active' => 'event',
             'order' => $order,
-            'items' => Order::items((int) $order['id']),
+            'items' => Order::items($orderId),
+            'downloads' => $isPaid ? DownloadToken::forOrder($orderId) : [],
             'event' => Event::find((int) $order['event_id']),
             'statusLabel' => $statusLabels[(string) $order['status']] ?? 'Tidak diketahui',
+            'fulfillmentLabel' => $fulfillmentLabels[(string) $order['fulfillment_status']] ?? 'Baru',
+            'statusUrl' => url('/order/' . rawurlencode($orderCode) . '?t=' . rawurlencode((string) $order['public_token'])),
         ], 'layout');
     }
 

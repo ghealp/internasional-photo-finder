@@ -1,17 +1,24 @@
 <?php
 /**
- * Halaman status pesanan /order/{order_code}?t=... (STEPS.md 4.5, 4.9 versi dasar).
- * Status selalu dibaca dari database.
+ * Halaman status pesanan /order/{order_code}?t=... (STEPS.md 4.5, 4.9).
+ * Status selalu dibaca dari database; link download memakai token acak.
  * @var array<string,mixed> $order
  * @var list<array<string,mixed>> $items
+ * @var list<array<string,mixed>> $downloads
  * @var array<string,mixed>|null $event
  * @var string $statusLabel
+ * @var string $fulfillmentLabel
+ * @var string $statusUrl
  */
 $order = $data['order'];
 $items = $data['items'];
+$downloads = $data['downloads'];
 $event = $data['event'];
 $statusLabel = (string) $data['statusLabel'];
+$fulfillmentLabel = (string) $data['fulfillmentLabel'];
+$statusUrl = (string) $data['statusUrl'];
 $status = (string) $order['status'];
+$needsShipping = !empty($order['needs_shipping']);
 $badge = $status === 'paid' ? 'success' : ($status === 'pending_payment' ? 'warning' : 'secondary');
 $typeLabels = ['photo' => 'Foto', 'package_all' => 'Paket semua foto', 'addon' => 'Add-on', 'shipping' => 'Ongkir'];
 ?>
@@ -33,12 +40,25 @@ $typeLabels = ['photo' => 'Foto', 'package_all' => 'Paket semua foto', 'addon' =
                 <div>
                     <span class="text-small">Status pembayaran</span>
                     <h3 class="mb-0"><span class="badge text-bg-<?= e($badge) ?>"><?= e($statusLabel) ?></span></h3>
+                    <?php if ($status === 'paid'): ?>
+                        <span class="text-small">Status proses: <strong><?= e($fulfillmentLabel) ?></strong></span>
+                    <?php endif; ?>
                 </div>
                 <div class="order-total">
                     <span class="text-small">Total</span>
                     <strong><?= e(rupiah((int) $order['grand_total'])) ?></strong>
                 </div>
             </div>
+
+            <?php if ($status === 'paid' && $needsShipping): ?>
+                <h4>Info Pengiriman</h4>
+                <dl class="order-ship">
+                    <div><dt>Penerima</dt><dd><?= e((string) ($order['ship_recipient'] ?? '')) ?> &middot; <?= e((string) ($order['ship_phone'] ?? '')) ?></dd></div>
+                    <div><dt>Alamat</dt><dd><?= e((string) ($order['ship_address'] ?? '')) ?>, <?= e((string) ($order['ship_area_label'] ?? '')) ?> <?= e((string) ($order['ship_postal'] ?? '')) ?></dd></div>
+                    <div><dt>Kurir</dt><dd><?= e((string) ($order['courier_code'] ?? '')) ?> <?= e((string) ($order['courier_service'] ?? '')) ?></dd></div>
+                    <div><dt>No. Resi</dt><dd><?= e(((string) ($order['tracking_number'] ?? '')) !== '' ? (string) $order['tracking_number'] : 'Belum tersedia') ?></dd></div>
+                </dl>
+            <?php endif; ?>
 
             <h4>Rincian</h4>
             <ul class="order-items">
@@ -61,11 +81,41 @@ $typeLabels = ['photo' => 'Foto', 'package_all' => 'Paket semua foto', 'addon' =
                 <div class="checkout-total"><dt>Total</dt><dd><?= e(rupiah((int) $order['grand_total'])) ?></dd></div>
             </dl>
 
+            <?php if ($status === 'paid'): ?>
+                <h4>Foto HD Anda</h4>
+                <?php if ($downloads === []): ?>
+                    <p class="text-small">Foto Anda belum siap diunduh. Muat ulang halaman ini beberapa saat lagi, atau hubungi kami lewat WhatsApp.</p>
+                <?php else: ?>
+                    <div class="order-photos">
+                        <?php foreach ($downloads as $dl): ?>
+                            <?php
+                            $usable = (int) $dl['usable'] === 1;
+                            $remaining = max(0, (int) $dl['max_downloads'] - (int) $dl['download_count']);
+                            ?>
+                            <div class="order-photo">
+                                <?php if ((string) ($dl['thumb_path'] ?? '') !== ''): ?>
+                                    <img src="<?= e(url('/thumbs/' . rawurlencode((string) $dl['thumb_path']))) ?>"
+                                         alt="Foto wisuda <?= (int) $dl['photo_id'] ?>" loading="lazy">
+                                <?php endif; ?>
+                                <?php if ($usable): ?>
+                                    <a class="btn-main btn-block" href="<?= e(url('/download/' . rawurlencode((string) $dl['token']))) ?>">Unduh HD</a>
+                                    <span class="text-small">Sisa kuota unduh: <?= $remaining ?> kali &middot; berlaku s.d. <?= e(tanggal_id((string) $dl['expires_at'])) ?></span>
+                                <?php else: ?>
+                                    <span class="order-photo-off">Link kedaluwarsa / kuota habis</span>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="form-hint">File HD diunduh dari Google Drive lewat server kami. Simpan file Anda; tautan punya masa berlaku dan kuota unduh.</p>
+                <?php endif; ?>
+            <?php endif; ?>
+
             <p class="text-small">
                 <?php if ($status === 'pending_payment'): ?>
                     Selesaikan pembayaran Anda. Halaman ini akan memperbarui status setelah Midtrans mengirim notifikasi.
+                    <br><a href="<?= e($statusUrl) ?>">Muat ulang halaman</a>
                 <?php elseif ($status === 'paid'): ?>
-                    Pembayaran diterima. Link download foto akan tersedia di halaman ini setelah fitur download aktif.
+                    Pembayaran diterima. Terima kasih sudah berbelanja di Internasional.
                 <?php else: ?>
                     Pesanan ini berstatus <strong><?= e($statusLabel) ?></strong>. Hubungi kami lewat WhatsApp bila perlu bantuan.
                 <?php endif; ?>
