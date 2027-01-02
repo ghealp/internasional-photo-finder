@@ -493,11 +493,11 @@ while (!$stream->eof()) {
 - [ ] Pesanan digital murni tidak meminta alamat/ongkir.
 
 ### 5.5 Daftar pesanan untuk Mitra (±4–5 jam)
-- [ ] `/admin/orders`: filter status bayar, status fulfillment, event, tanggal; pencarian kode/nama/email.
-- [ ] `/admin/orders/{id}`: rincian lengkap (pembeli, item, add-on, alamat, kurir, total, riwayat pembayaran).
-- [ ] Ubah `fulfillment_status` (`new/processing/shipped/done/cancelled`), isi `tracking_number` dan catatan admin secara manual.
-- [ ] Export CSV (`/admin/orders/export.csv`) berisi pesanan `paid` (kode, pembeli, item, alamat, kurir, resi).
-- [ ] Email "pesanan baru" ke Mitra memuat ringkasan alamat dan item.
+- [x] `/admin/orders`: filter status bayar, status fulfillment, event, tanggal; pencarian kode/nama/email.
+- [x] `/admin/orders/{id}`: rincian lengkap (pembeli, item, add-on, alamat, kurir, total, riwayat pembayaran).
+- [x] Ubah `fulfillment_status` (`new/processing/shipped/done/cancelled`), isi `tracking_number` dan catatan admin secara manual.
+- [x] Export CSV (`/admin/orders/export.csv`) berisi pesanan `paid` (kode, pembeli, item, alamat, kurir, resi).
+- [ ] Email "pesanan baru" ke Mitra memuat ringkasan alamat dan item. (Template selesai; pengiriman nyata menunggu SMTP staging dan webhook Midtrans.)
 
 ### 5.6 Uji (±2 jam)
 - [ ] Ongkir di checkout sama dengan yang tercatat; ubah kecamatan → ongkir ikut berubah.
