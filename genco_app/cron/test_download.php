@@ -96,6 +96,17 @@ $photo = pickPhoto(isset($argv[2]) ? (int) $argv[2] : null);
 if ($action === 'setup') {
     $order = makeTestOrder($photo);
     Order::setStatus($order['id'], 'paid');
+    if (($argv[3] ?? '') === 'ship') {
+        Database::query(
+            "UPDATE orders SET needs_shipping = 1, ship_recipient = 'Uji Penerima', ship_phone = '081234567890',
+                ship_address = 'Jl. Uji No. 1', ship_postal = '12510',
+                ship_area_label = 'Pancoran, Jakarta Selatan, DKI Jakarta',
+                courier_code = 'jne', courier_service = 'REG', shipping_cost = 15000,
+                grand_total = 25000, fulfillment_status = 'processing', tracking_number = 'TESTRESI123'
+             WHERE id = ?",
+            [$order['id']]
+        );
+    }
     DownloadToken::ensureForOrder($order['id'], [$photo['id']]);
     $tokens = DownloadToken::forOrder($order['id']);
     if ($tokens === []) {
